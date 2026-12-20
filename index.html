@@ -99,7 +99,7 @@
         </div>
 
         <p class="modal-description">
-            Select an ABES timetable <code>.xlsx</code> file. It is parsed locally in your browser—nothing is uploaded to a server.
+            Select an ABES timetable <code>.xlsx</code> file. Publish it live for everyone (admin passcode required), or preview it only on your device.
         </p>
 
         <label for="xlsx-file-input" class="dropzone" id="dropzone">
@@ -119,16 +119,28 @@
         <div id="import-preview" class="import-preview" hidden>
             <p id="import-preview-title" class="preview-title"></p>
             <p id="import-preview-meta" class="preview-meta"></p>
-            <div class="modal-actions">
-                <button type="button" id="apply-import-btn" class="primary-btn">Use on this device</button>
+
+            <form id="publish-form" class="publish-form">
+                <div class="field-group">
+                    <label for="publish-passcode">Admin passcode</label>
+                    <p id="publish-hint" class="field-hint">Required to push this update live for everyone.</p>
+                    <input type="password" id="publish-passcode" name="passcode" class="text-input" autocomplete="current-password" aria-describedby="publish-hint" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" id="publish-live-btn" class="primary-btn">Publish for everyone</button>
+                </div>
+            </form>
+
+            <div class="secondary-actions">
+                <button type="button" id="apply-import-btn" class="secondary-btn">Preview on this device</button>
                 <button type="button" id="download-json-btn" class="secondary-btn">Download JSON</button>
             </div>
         </div>
 
         <p class="modal-footnote">
-            To update the live site for everyone, upload the <code>.xlsx</code> into the <code>incoming/</code> folder on
+            Prefer GitHub? Uploading the <code>.xlsx</code> into <code>incoming/</code> on
             <a href="https://github.com/Dev-Kartik-Codes/abes-timetable/tree/main/incoming" target="_blank" rel="noopener noreferrer">GitHub</a>
-            — GitHub Actions will automatically re-parse and Vercel will redeploy.
+            also updates the live site automatically.
         </p>
     </dialog>
 

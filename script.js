@@ -26,14 +26,18 @@ const TYPE_META = {
     Other: { className: 'other', label: 'Other' }
 };
 
+const MAX_UPLOAD_BYTES = 3 * 1024 * 1024; // 3 MB
+
 const state = {
     officialData: null,
     activeData: null,
     isCustom: false,
+    isPendingDeploy: false,
     sectionId: '',
     batch: 'ALL',
     day: '',
-    pendingImport: null
+    pendingImport: null,
+    pendingFile: null
 };
 
 const els = {
@@ -64,6 +68,9 @@ const els = {
     importPreview: document.getElementById('import-preview'),
     importPreviewTitle: document.getElementById('import-preview-title'),
     importPreviewMeta: document.getElementById('import-preview-meta'),
+    publishForm: document.getElementById('publish-form'),
+    publishPasscode: document.getElementById('publish-passcode'),
+    publishLiveBtn: document.getElementById('publish-live-btn'),
     applyImportBtn: document.getElementById('apply-import-btn'),
     downloadJsonBtn: document.getElementById('download-json-btn')
 };
@@ -303,9 +310,15 @@ function renderHeader(section) {
     els.metaStrip.hidden = !(room || wef || session);
 
     if (state.isCustom) {
-        els.overrideBannerText.textContent = state.activeData.sourceFile
-            ? `Viewing imported file: ${state.activeData.sourceFile}`
-            : 'Viewing imported Excel file on this device.';
+        if (state.isPendingDeploy) {
+            els.overrideBannerText.textContent = state.activeData.sourceFile
+                ? `Published ${state.activeData.sourceFile} — going live for everyone in ~30 seconds.`
+                : 'Published — going live for everyone in ~30 seconds.';
+        } else {
+            els.overrideBannerText.textContent = state.activeData.sourceFile
+                ? `Previewing imported file: ${state.activeData.sourceFile}`
+                : 'Previewing imported Excel file on this device.';
+        }
         els.overrideBanner.hidden = false;
     } else {
         els.overrideBanner.hidden = true;
@@ -566,9 +579,10 @@ function renderAll() {
     renderDetailsPanel(section);
 }
 
-function activateDataset(data, { isCustom, preferredSection }) {
+function activateDataset(data, { isCustom, isPendingDeploy = false, preferredSection }) {
     state.activeData = data;
     state.isCustom = isCustom;
+    state.isPendingDeploy = isPendingDeploy;
 
     const params = new URLSearchParams(window.location.search);
     const savedSection = preferredSection || params.get('section') || safeStorageGet(STORAGE_KEYS.section);
@@ -585,22 +599,54 @@ function activateDataset(data, { isCustom, preferredSection }) {
     renderAll();
 }
 
-function showImportFeedback(message, kind = 'info') {
-    els.importFeedback.textContent = message;
+function showImportFeedback(message, kind = 'info', link = null) {
+    els.importFeedback.replaceChildren();
+    const text = document.createTextNode(message);
+    els.importFeedback.appendChild(text);
+    if (link && typeof link.url === 'string' && link.url.startsWith('https://github.com/')) {
+        els.importFeedback.appendChild(document.createTextNode(' '));
+        const a = document.createElement('a');
+        a.href = link.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = link.label;
+        els.importFeedback.appendChild(a);
+    }
     els.importFeedback.className = `import-feedback${kind === 'error' ? ' is-error' : kind === 'success' ? ' is-success' : ''}`;
     els.importFeedback.hidden = false;
 }
 
 function resetImportDialog() {
     state.pendingImport = null;
+    state.pendingFile = null;
     els.fileInput.value = '';
+    els.publishPasscode.value = '';
+    els.publishLiveBtn.disabled = false;
+    els.publishLiveBtn.textContent = 'Publish for everyone';
     els.importFeedback.hidden = true;
     els.importPreview.hidden = true;
+}
+
+function arrayBufferToBase64(buffer) {
+    const bytes = new Uint8Array(buffer);
+    const chunkSize = 0x8000;
+    let binary = '';
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+    }
+    return btoa(binary);
 }
 
 async function handleExcelFile(file) {
     if (!file) return;
     els.importPreview.hidden = true;
+    state.pendingFile = null;
+
+    if (file.size > MAX_UPLOAD_BYTES) {
+        showImportFeedback('Excel file is larger than 3 MB. Please use a smaller .xlsx file.', 'error');
+        return;
+    }
+
     showImportFeedback(`Reading "${file.name}"…`);
 
     try {
@@ -610,6 +656,7 @@ async function handleExcelFile(file) {
             generatedAt: new Date().toISOString()
         });
         state.pendingImport = parsed;
+        state.pendingFile = { name: file.name, buffer };
 
         const sectionNames = parsed.sections.map(s => s.id).join(', ');
         const totalClasses = parsed.sections.reduce((sum, s) => sum + s.classes.length, 0);
@@ -620,11 +667,84 @@ async function handleExcelFile(file) {
         metaParts.push(`${totalClasses} class blocks`);
         els.importPreviewMeta.textContent = metaParts.join(' · ');
 
-        showImportFeedback('Parsed successfully. Preview ready below.', 'success');
+        showImportFeedback('Parsed successfully. Enter the admin passcode to publish live, or preview on this device.', 'success');
         els.importPreview.hidden = false;
     } catch (err) {
         state.pendingImport = null;
+        state.pendingFile = null;
         showImportFeedback(err.message || 'Could not parse that Excel file.', 'error');
+    }
+}
+
+async function handlePublishLive(event) {
+    event.preventDefault();
+    if (!state.pendingFile) {
+        showImportFeedback('Choose an .xlsx file first.', 'error');
+        return;
+    }
+
+    const passcode = els.publishPasscode.value;
+    if (!passcode) {
+        showImportFeedback('Enter the admin passcode to publish live for everyone.', 'error');
+        els.publishPasscode.focus();
+        return;
+    }
+
+    els.publishLiveBtn.disabled = true;
+    els.publishLiveBtn.textContent = 'Publishing…';
+    showImportFeedback('Uploading and publishing timetable for everyone…');
+
+    try {
+        const response = await fetch('./api/publish', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                filename: state.pendingFile.name,
+                xlsxBase64: arrayBufferToBase64(state.pendingFile.buffer),
+                passcode
+            })
+        });
+
+        let payload = null;
+        try {
+            payload = await response.json();
+        } catch {
+            payload = null;
+        }
+
+        if (!response.ok) {
+            if (response.status === 404 && !payload?.error) {
+                throw new Error('Live publishing runs on the deployed Vercel site (/api/publish). You can still click "Preview on this device" locally.');
+            }
+            throw new Error(payload?.error || `Publish failed (HTTP ${response.status}).`);
+        }
+
+        els.publishPasscode.value = '';
+        if (payload?.data) {
+            safeStorageSet(
+                STORAGE_KEYS.customData,
+                JSON.stringify({ data: payload.data, isPendingDeploy: true })
+            );
+            activateDataset(payload.data, {
+                isCustom: true,
+                isPendingDeploy: true,
+                preferredSection: state.sectionId
+            });
+        }
+
+        const sectionsText = (payload?.sectionIds || []).join(', ');
+        const msg = `Published ${sectionsText}! Vercel is redeploying — it will be live for everyone in ~30 seconds.`;
+        showImportFeedback(
+            msg,
+            'success',
+            payload?.commitUrl ? { label: 'View commit', url: payload.commitUrl } : null
+        );
+        announce(`Published timetable for ${sectionsText}`);
+    } catch (err) {
+        showImportFeedback(err.message || 'Could not publish timetable.', 'error');
+    } finally {
+        els.publishLiveBtn.disabled = false;
+        els.publishLiveBtn.textContent = 'Publish for everyone';
     }
 }
 
@@ -695,12 +815,21 @@ function bindEvents() {
         if (file) handleExcelFile(file);
     });
 
+    els.publishForm.addEventListener('submit', handlePublishLive);
+
     els.applyImportBtn.addEventListener('click', () => {
         if (!state.pendingImport) return;
-        safeStorageSet(STORAGE_KEYS.customData, JSON.stringify(state.pendingImport));
-        activateDataset(state.pendingImport, { isCustom: true, preferredSection: state.sectionId });
+        safeStorageSet(
+            STORAGE_KEYS.customData,
+            JSON.stringify({ data: state.pendingImport, isPendingDeploy: false })
+        );
+        activateDataset(state.pendingImport, {
+            isCustom: true,
+            isPendingDeploy: false,
+            preferredSection: state.sectionId
+        });
         els.importDialog.close();
-        announce(`Imported timetable with ${state.pendingImport.sections.length} sections`);
+        announce(`Previewing imported timetable with ${state.pendingImport.sections.length} sections`);
     });
 
     els.downloadJsonBtn.addEventListener('click', () => {
@@ -747,17 +876,33 @@ async function init() {
     const customRaw = safeStorageGet(STORAGE_KEYS.customData);
     if (customRaw) {
         try {
-            const customData = JSON.parse(customRaw);
-            if (Array.isArray(customData?.sections) && customData.sections.length > 0) {
-                activateDataset(customData, { isCustom: true });
-                return;
+            const parsedStorage = JSON.parse(customRaw);
+            // Support both wrapped { data, isPendingDeploy } and legacy raw timetable object
+            const customData = parsedStorage?.data || parsedStorage;
+            const isPendingDeploy = Boolean(parsedStorage?.isPendingDeploy);
+            const hasSections = Array.isArray(customData?.sections) && customData.sections.length > 0;
+
+            if (hasSections) {
+                const officialTime = Date.parse(state.officialData?.generatedAt || '');
+                const customTime = Date.parse(customData?.generatedAt || '');
+                const deployCaughtUp = isPendingDeploy &&
+                    Number.isFinite(officialTime) &&
+                    Number.isFinite(customTime) &&
+                    officialTime >= customTime;
+
+                if (deployCaughtUp) {
+                    safeStorageRemove(STORAGE_KEYS.customData);
+                } else {
+                    activateDataset(customData, { isCustom: true, isPendingDeploy });
+                    return;
+                }
             }
         } catch {
             safeStorageRemove(STORAGE_KEYS.customData);
         }
     }
 
-    activateDataset(state.officialData, { isCustom: false });
+    activateDataset(state.officialData, { isCustom: false, isPendingDeploy: false });
 }
 
 init();

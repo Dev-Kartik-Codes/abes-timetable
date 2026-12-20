@@ -11,9 +11,28 @@ Interactive, zero-dependency timetable web app for ABES Engineering College sect
 - **Shareable & remembered preferences** via `localStorage` and URL params (e.g., `?section=CSE-21&batch=G1`).
 - **Live status** highlighting the current (`Now`) or upcoming (`Up Next`) class, plus a lunch break divider.
 - **Subject legend & mentors** parsed directly from each sheet's footer.
-- **Browser `.xlsx` import** (`Import .xlsx` button) to preview any ABES workbook locally on your device or download `timetable.json`.
+- **Publish live from the website (`Import .xlsx` → `Publish for everyone`)**: parses and validates the `.xlsx` server-side via `/api/publish`, commits `data/timetable.json` to GitHub, and triggers Vercel to redeploy for everyone (protected by an admin passcode).
+- **Preview locally**: anyone can still drop an `.xlsx` file to preview on their own device or download `timetable.json`.
 
-## Updating the Live Website (Zero Code!)
+## Option 1: Publish Live Directly From the Website (One-Time Setup)
+
+To enable the **Publish for everyone** button on `https://abes-timetable.vercel.app/`:
+
+1. **Create a fine-grained GitHub token**
+   - Go to **GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+   - Under **Repository access**, select **Only select repositories** → `Dev-Kartik-Codes/abes-timetable`.
+   - Under **Permissions → Repository permissions**, set **Contents** to **Read and write** (leave everything else unset).
+   - Generate and copy the token.
+2. **Add two Environment Variables in Vercel**
+   - Open your Vercel project → **Settings → Environment Variables**.
+   - Add `GITHUB_TOKEN` = the fine-grained token from step 1.
+   - Add `PUBLISH_PASSCODE` = a strong passcode you will share only with people allowed to update the live timetable (e.g., you & your CR).
+   - Save for **Production** (and Preview if desired).
+3. **Redeploy** once in Vercel so the serverless function picks up the variables.
+
+After that, anyone with the passcode can open the website → tap **Import `.xlsx`** → select the WhatsApp Excel file → enter the passcode → tap **Publish for everyone**. Vercel redeploys automatically in ~30 seconds.
+
+## Option 2: Update via GitHub (`incoming/` Folder)
 
 1. Download the new `.xlsx` timetable file from WhatsApp.
 2. Open the [`incoming/`](incoming/) folder in this GitHub repository (works on mobile too).
@@ -40,6 +59,7 @@ npx serve .
 ## Project Structure
 
 - `index.html`, `style.css`, `script.js` — static frontend (zero build step)
+- `api/publish.js` — Vercel Serverless Function for passcode-protected live publishing
 - `lib/xlsx-reader.js` — zero-dependency OOXML `.xlsx` reader (browser + Node.js)
 - `lib/timetable-parser.js` — dynamic ABES section/legend/merge parser
 - `scripts/update-timetable.mjs` — CLI wrapper used locally and by GitHub Actions
