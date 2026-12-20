@@ -1,0 +1,8 @@
+{
+  "name": "abes-timetable",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "parse": "node scripts/update-timetable.mjs"
+  }
+}
