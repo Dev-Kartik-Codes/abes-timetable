@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T06:44:23.199Z",
-  "sourceFile": "CSE-III-sem-TT.xlsx",
+  "generatedAt": "2026-12-20T07:51:59.204Z",
+  "sourceFile": "3rd sem TT wef 15th dec.xlsx",
   "meta": {
     "college": "ABES Engineering College, Ghaziabad",
     "course": "B.Tech",
@@ -373,7 +373,7 @@
           "courseCode": "25VA301 / 25VA302",
           "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
           "faculty": "VK/MR. SUNIL/DR. VIPIN",
-          "venue": "B1-KC-401/B2-KC402/CC-KC 404",
+          "venue": "B1-KC-401/B2-KC402/CC-KC-404",
           "group": null,
           "type": "Elective"
         },
@@ -527,7 +527,7 @@
           "courseCode": "25VA301 / 25VA302",
           "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
           "faculty": "VK/MR. SUNIL/DR. VIPIN",
-          "venue": "B1-KC-401/B2-KC402/CC-KC 404",
+          "venue": "B1-KC-401/B2-KC402/CC-KC-404",
           "group": null,
           "type": "Elective"
         },
@@ -569,7 +569,7 @@
           "courseCode": "25VA301 / 25VA302",
           "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
           "faculty": "VK/MR. SUNIL/DR. VIPIN",
-          "venue": "B1-KC-401/B2-KC402/CC-KC 404",
+          "venue": "B1-KC-401/B2-KC402/CC-KC-404",
           "group": null,
           "type": "Elective"
         },
