@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T11:22:30.575Z",
-  "sourceFile": "B.Tech -CSE 3rd sem TT.xlsx",
+  "generatedAt": "2026-12-20T12:10:04.668Z",
+  "sourceFile": "3rd sem TT wef 15th dec.xlsx",
   "meta": {
     "college": "ABES Engineering College, Ghaziabad",
     "course": "B.Tech",
@@ -27,11 +27,11 @@
         "section": "21",
         "session": "2026-27, ODD Semester",
         "effectiveFrom": "27.07.2026",
-        "classroom": "KC-FF-405",
+        "classroom": "KC-FF-401",
         "programLeader": "Ms. Tripti Panday",
         "mentors": [
           "Ms. Anita Rani",
-          "Ms. Tripti Panday"
+          "Ms. Sonal Nagariya"
         ]
       },
       "days": [
@@ -61,7 +61,7 @@
         {
           "code": "25CS351",
           "name": "Object Oriented Programming Paradigm Lab",
-          "faculty": "Ms. Komal"
+          "faculty": "Ms. Varsha/Ms. Ishika/Ms. Komal"
         },
         {
           "code": "25CS301",
@@ -71,17 +71,17 @@
         {
           "code": "25CS352",
           "name": "Operating System Lab",
-          "faculty": "Ms. Aditi Arora (AA)"
+          "faculty": "Dr. SEEMA"
         },
         {
           "code": "25CS302",
           "name": "Operating System",
-          "faculty": "Ms. Aditi Arora (AA)"
+          "faculty": "Ms. Shalini"
         },
         {
           "code": "25CS353",
           "name": "Advanced Data Structure Lab",
-          "faculty": "Ms. Anita Rani (AR)"
+          "faculty": "Ms. Anita Rani (AR)/Dr. Seema"
         },
         {
           "code": "25CS303",
@@ -95,8 +95,8 @@
         },
         {
           "code": "25VA301",
-          "name": "Data Visualization using Python -",
-          "faculty": ""
+          "name": "Data Visualization using Python",
+          "faculty": "Mr. Vikky/ Mr. Sunil"
         },
         {
           "code": "25VA309",
@@ -105,13 +105,13 @@
         },
         {
           "code": "25VA302",
-          "name": "Fundamentals of Cloud Computing -",
-          "faculty": ""
+          "name": "Fundamentals of Cloud Computing",
+          "faculty": "Dr. Vipin"
         },
         {
           "code": "25VA352",
           "name": "Holistic Skill & Innovation III",
-          "faculty": "Ms. Anita Rani / Ms. Tripti Pandey"
+          "faculty": "Ms. Anita Rani / Ms. Sonal Nagariya"
         },
         {
           "code": "25HU302",
@@ -135,7 +135,7 @@
           "courseCode": "25VA351",
           "courseName": "FSD Workshop-I",
           "faculty": "Ms. SATWIK",
-          "venue": "KC-FF-405",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Workshop"
         },
@@ -149,7 +149,7 @@
           "courseCode": "25HU302",
           "courseName": "Technical Communication",
           "faculty": "RRP",
-          "venue": "KC-FF-405",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Lecture"
         },
@@ -162,7 +162,7 @@
           "time": "10:40-12:20",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "AR",
+          "faculty": "AR/Dr. SEEMA",
           "venue": "LAB 9",
           "group": "G1",
           "type": "Practical"
@@ -176,7 +176,7 @@
           "time": "10:40-12:20",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "Ms. KOMAL",
+          "faculty": "Ms. VAS/Ms. KOMAL",
           "venue": "LAB 10",
           "group": "G2",
           "type": "Practical"
@@ -191,7 +191,7 @@
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
           "faculty": "AR",
-          "venue": "KC-FF-405",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Lecture"
         },
@@ -202,10 +202,10 @@
           "startMin": 840,
           "endMin": 890,
           "time": "02:00-02:50",
-          "courseCode": "25CS301",
-          "courseName": "Object Oriented Programming Paradigm",
-          "faculty": "AT",
-          "venue": "KC-FF-405",
+          "courseCode": "25CS302",
+          "courseName": "Operating System",
+          "faculty": "Ms. Shalini",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Lecture"
         },
@@ -219,7 +219,7 @@
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
           "faculty": "AR",
-          "venue": "KC-FF-405",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Lecture"
         },
@@ -230,10 +230,10 @@
           "startMin": 940,
           "endMin": 990,
           "time": "03:40-04:30",
-          "courseCode": "25CS302",
-          "courseName": "Operating System",
-          "faculty": "AA",
-          "venue": "KC-FF-405",
+          "courseCode": "25CS301",
+          "courseName": "Object Oriented Programming Paradigm",
+          "faculty": "AT",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Lecture"
         },
@@ -244,12 +244,12 @@
           "startMin": 530,
           "endMin": 580,
           "time": "08:50-09:40",
-          "courseCode": "25VA301",
-          "courseName": "Data Visualization using Python -",
-          "faculty": "VK",
-          "venue": "KC-FF-405",
+          "courseCode": "25VA301 / 25VA302",
+          "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
+          "faculty": "VK/MR. SUNIL/DR. VIPIN",
+          "venue": "B1-KC-401/B2-KC402/CC-KC 404",
           "group": null,
-          "type": "Lecture"
+          "type": "Elective"
         },
         {
           "day": "Tuesday",
@@ -261,7 +261,7 @@
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
           "faculty": "AR",
-          "venue": "KC-FF-405",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Lecture"
         },
@@ -275,7 +275,7 @@
           "courseCode": "VA",
           "courseName": "Verbal Ability",
           "faculty": "AT",
-          "venue": "KC-FF-405",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Skill"
         },
@@ -289,7 +289,7 @@
           "courseCode": "25OE3XX",
           "courseName": "Discrete Structure & Theory of Logic",
           "faculty": "Mr. VARUN",
-          "venue": "KC-FF-405",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Lecture"
         },
@@ -303,7 +303,7 @@
           "courseCode": "25VA351",
           "courseName": "FSD Workshop-I",
           "faculty": "Ms. SATWIK",
-          "venue": "KC-FF-405",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Workshop"
         },
@@ -317,7 +317,7 @@
           "courseCode": "25HU302",
           "courseName": "Technical Communication",
           "faculty": "RRP",
-          "venue": "KC-FF-405",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Lecture"
         },
@@ -330,7 +330,7 @@
           "time": "02:50-04:30",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "Ms. KOMAL",
+          "faculty": "Ms. ISHIKA/Ms. KOMAL",
           "venue": "LAB 10",
           "group": "G1",
           "type": "Practical"
@@ -344,7 +344,7 @@
           "time": "02:50-04:30",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "AA",
+          "faculty": "Dr. SEEMA/Ms. Shalini",
           "venue": "LAB 9",
           "group": "G2",
           "type": "Practical"
@@ -359,7 +359,7 @@
           "courseCode": "25CS301",
           "courseName": "Object Oriented Programming Paradigm",
           "faculty": "AT",
-          "venue": "KC-FF-405",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Lecture"
         },
@@ -370,12 +370,12 @@
           "startMin": 580,
           "endMin": 630,
           "time": "09:40-10:30",
-          "courseCode": "25VA301",
-          "courseName": "Data Visualization using Python -",
-          "faculty": "VK",
-          "venue": "KC-FF-405",
+          "courseCode": "25VA301 / 25VA302",
+          "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
+          "faculty": "VK/MR. SUNIL/DR. VIPIN",
+          "venue": "B1-KC-401/B2-KC402/CC-KC-404",
           "group": null,
-          "type": "Lecture"
+          "type": "Elective"
         },
         {
           "day": "Wednesday",
@@ -386,7 +386,7 @@
           "time": "10:40-12:20",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "AA",
+          "faculty": "Dr. SEEMA/ Ms. Shalini",
           "venue": "LAB 10",
           "group": "G1",
           "type": "Practical"
@@ -400,7 +400,7 @@
           "time": "10:40-12:20",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "AR",
+          "faculty": "AR/Mr. Sunil",
           "venue": "LAB 9",
           "group": "G2",
           "type": "Practical"
@@ -415,7 +415,7 @@
           "courseCode": "25HU302",
           "courseName": "Technical Communication",
           "faculty": "RRP",
-          "venue": "KC-FF-405",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Lecture"
         },
@@ -429,7 +429,7 @@
           "courseCode": "25OE3XX",
           "courseName": "Discrete Structure & Theory of Logic",
           "faculty": "Mr. VARUN",
-          "venue": "KC-FF-405",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Lecture"
         },
@@ -443,7 +443,7 @@
           "courseCode": "25VA309",
           "courseName": "Employability Skills (logical Reasoning , Quant, Apti etc)",
           "faculty": "YJ",
-          "venue": "KC-FF-405",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Skill"
         },
@@ -457,7 +457,7 @@
           "courseCode": "25CS301",
           "courseName": "Object Oriented Programming Paradigm",
           "faculty": "AT",
-          "venue": "KC-FF-405",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Lecture"
         },
@@ -468,10 +468,10 @@
           "startMin": 580,
           "endMin": 630,
           "time": "09:40-10:30",
-          "courseCode": "25CS302",
-          "courseName": "Operating System",
-          "faculty": "AA",
-          "venue": "KC-FF-405",
+          "courseCode": "25CS303",
+          "courseName": "Advance Data Structure",
+          "faculty": "AR",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Lecture"
         },
@@ -482,10 +482,10 @@
           "startMin": 640,
           "endMin": 690,
           "time": "10:40-11:30",
-          "courseCode": "25CS303",
-          "courseName": "Advance Data Structure",
-          "faculty": "AR",
-          "venue": "KC-FF-405",
+          "courseCode": "25CS302",
+          "courseName": "Operating System",
+          "faculty": "Ms. Shalini",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Lecture"
         },
@@ -499,7 +499,7 @@
           "courseCode": "25VA351",
           "courseName": "FSD Workshop-I",
           "faculty": "Ms. SATWIK",
-          "venue": "KC-FF-405",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Workshop"
         },
@@ -510,10 +510,10 @@
           "startMin": 740,
           "endMin": 790,
           "time": "12:20-01:10",
-          "courseCode": "25CS302",
-          "courseName": "Operating System",
-          "faculty": "AA",
-          "venue": "KC-FF-405",
+          "courseCode": "25CS303",
+          "courseName": "Advance Data Structure",
+          "faculty": "AR",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Lecture"
         },
@@ -524,12 +524,12 @@
           "startMin": 840,
           "endMin": 890,
           "time": "02:00-02:50",
-          "courseCode": "25VA301",
-          "courseName": "Data Visualization using Python -",
-          "faculty": "VK",
-          "venue": "KC-FF-405",
+          "courseCode": "25VA301 / 25VA302",
+          "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
+          "faculty": "VK/MR. SUNIL/DR. VIPIN",
+          "venue": "B1-KC-401/B2-KC402/CC-KC-404",
           "group": null,
-          "type": "Lecture"
+          "type": "Elective"
         },
         {
           "day": "Thursday",
@@ -541,7 +541,7 @@
           "courseCode": "25OE3XX",
           "courseName": "Discrete Structure & Theory of Logic",
           "faculty": "Mr. VARUN",
-          "venue": "KC-FF-405",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Lecture"
         },
@@ -552,12 +552,12 @@
           "startMin": 940,
           "endMin": 990,
           "time": "03:40-04:30",
-          "courseCode": "25VA352",
-          "courseName": "Holistic Skill & Innovation III",
-          "faculty": "Ms. Anita Rani / Ms. Tripti Pandey",
-          "venue": "KC-FF-405",
+          "courseCode": "25CS301",
+          "courseName": "Object Oriented Programming Paradigm",
+          "faculty": "AT",
+          "venue": "KC-FF-401",
           "group": null,
-          "type": "Other"
+          "type": "Lecture"
         },
         {
           "day": "Friday",
@@ -566,12 +566,12 @@
           "startMin": 530,
           "endMin": 580,
           "time": "08:50-09:40",
-          "courseCode": "25VA301",
-          "courseName": "Data Visualization using Python -",
-          "faculty": "VK",
-          "venue": "KC-FF-405",
+          "courseCode": "25VA301 / 25VA302",
+          "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
+          "faculty": "VK/MR. SUNIL/DR. VIPIN",
+          "venue": "B1-KC-401/B2-KC402/CC-KC-404",
           "group": null,
-          "type": "Lecture"
+          "type": "Elective"
         },
         {
           "day": "Friday",
@@ -580,12 +580,12 @@
           "startMin": 580,
           "endMin": 630,
           "time": "09:40-10:30",
-          "courseCode": "25CS301",
-          "courseName": "Object Oriented Programming Paradigm",
-          "faculty": "AT",
-          "venue": "KC-FF-405",
+          "courseCode": "25VA352",
+          "courseName": "Holistic Skill & Innovation III",
+          "faculty": "AR/SN",
+          "venue": "KC-FF-401",
           "group": null,
-          "type": "Lecture"
+          "type": "Other"
         },
         {
           "day": "Friday",
@@ -597,7 +597,7 @@
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
           "faculty": "AR",
-          "venue": "KC-FF-405",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Lecture"
         },
@@ -611,35 +611,21 @@
           "courseCode": "25OE3XX",
           "courseName": "Discrete Structure & Theory of Logic",
           "faculty": "Mr. VARUN",
-          "venue": "KC-FF-405",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Lecture"
         },
         {
           "day": "Friday",
           "start": "02:00",
-          "end": "02:50",
+          "end": "03:40",
           "startMin": 840,
-          "endMin": 890,
-          "time": "02:00-02:50",
+          "endMin": 940,
+          "time": "02:00-03:40",
           "courseCode": "25CS302",
           "courseName": "Operating System",
-          "faculty": "AA",
-          "venue": "KC-FF-405",
-          "group": null,
-          "type": "Lecture"
-        },
-        {
-          "day": "Friday",
-          "start": "02:50",
-          "end": "03:40",
-          "startMin": 890,
-          "endMin": 940,
-          "time": "02:50-03:40",
-          "courseCode": "25CS303",
-          "courseName": "Advance Data Structure",
-          "faculty": "AR",
-          "venue": "KC-FF-405",
+          "faculty": "Ms. Shalini",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Lecture"
         },
@@ -653,7 +639,7 @@
           "courseCode": "25VA351",
           "courseName": "FSD Workshop-I",
           "faculty": "Ms. SATWIK",
-          "venue": "KC-FF-405",
+          "venue": "KC-FF-401",
           "group": null,
           "type": "Workshop"
         }
@@ -671,10 +657,10 @@
         "section": "22",
         "session": "2026-27, ODD Semester",
         "effectiveFrom": "27.07.2026",
-        "classroom": "KC-FF-407",
+        "classroom": "KC-FF-402",
         "programLeader": "Ms. Tripti Panday",
         "mentors": [
-          "Dr. Shweta Kaushik",
+          "Ms. Neha Paliwal",
           "Dr. Vipin Sharma"
         ]
       },
@@ -705,17 +691,17 @@
         {
           "code": "25CS351",
           "name": "Object Oriented Programming Paradigm Lab",
-          "faculty": "Dr. Shweta Kaushik (SK)"
+          "faculty": "Ms. Neha Paliwal (NP)"
         },
         {
           "code": "25CS301",
           "name": "Object Oriented Programming Paradigm",
-          "faculty": "Dr. Shweta Kaushik (SK)"
+          "faculty": "Ms. Neha Paliwal (NP)"
         },
         {
           "code": "25CS352",
           "name": "Operating System Lab",
-          "faculty": "Ms. Yashi Rastogi (YR)"
+          "faculty": "Ms. Yashi Rastogi (YR)/Ms. Shalini"
         },
         {
           "code": "25CS302",
@@ -725,7 +711,7 @@
         {
           "code": "25CS353",
           "name": "Advanced Data Structure Lab",
-          "faculty": "Dr. Jitendra Kumar Jindal (JKJ)"
+          "faculty": "Mr. Sunil"
         },
         {
           "code": "25CS303",
@@ -735,12 +721,12 @@
         {
           "code": "25VA351",
           "name": "FSD Workshop-I",
-          "faculty": "Mr. Chandrahas Mishra (CHM)"
+          "faculty": "Ms. Manisha"
         },
         {
           "code": "25VA301",
-          "name": "Data Visualization using Python -",
-          "faculty": ""
+          "name": "Data Visualization using Python",
+          "faculty": "Mr. Vikky(VK)/ Mr. Sunil"
         },
         {
           "code": "25VA309",
@@ -749,13 +735,13 @@
         },
         {
           "code": "25VA302",
-          "name": "Fundamentals of Cloud Computing -",
-          "faculty": ""
+          "name": "Fundamentals of Cloud Computing",
+          "faculty": "Dr. Vipin"
         },
         {
           "code": "25VA352",
           "name": "Holistic Skill & Innovation III",
-          "faculty": "Dr. Shweta Kaushik/ Dr. Vipin Sharma"
+          "faculty": "Ms. Neha Paliwal(NP) / Dr. Vipin Sharma"
         },
         {
           "code": "25HU302",
@@ -779,7 +765,7 @@
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
           "faculty": "JKJ",
-          "venue": "KC-FF-407",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Lecture"
         },
@@ -793,7 +779,7 @@
           "courseCode": "25HU302",
           "courseName": "Technical Communication",
           "faculty": "SS",
-          "venue": "KC-FF-407",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Lecture"
         },
@@ -806,8 +792,8 @@
           "time": "10:40-12:20",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "YR",
-          "venue": "LAB 24",
+          "faculty": "MS. SHALINI/YR",
+          "venue": "LAB 20",
           "group": "G1",
           "type": "Practical"
         },
@@ -820,7 +806,7 @@
           "time": "10:40-12:20",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "SK",
+          "faculty": "NP /Ms. Manisha",
           "venue": "LAB 23",
           "group": "G2",
           "type": "Practical"
@@ -834,8 +820,8 @@
           "time": "12:20-01:10",
           "courseCode": "25VA351",
           "courseName": "FSD Workshop-I",
-          "faculty": "CHM",
-          "venue": "KC-FF-407",
+          "faculty": "MS. MANISHA",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Workshop"
         },
@@ -849,7 +835,7 @@
           "courseCode": "VA",
           "courseName": "Verbal Ability",
           "faculty": "AT",
-          "venue": "KC-FF-407",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Skill"
         },
@@ -863,7 +849,7 @@
           "courseCode": "25CS302",
           "courseName": "Operating System",
           "faculty": "YR",
-          "venue": "KC-FF-407",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Lecture"
         },
@@ -877,7 +863,7 @@
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
           "faculty": "JKJ",
-          "venue": "KC-FF-407",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Lecture"
         },
@@ -888,12 +874,12 @@
           "startMin": 530,
           "endMin": 580,
           "time": "08:50-09:40",
-          "courseCode": "25VA301",
-          "courseName": "Data Visualization using Python -",
-          "faculty": "Dr. DISHA",
-          "venue": "KC-FF-407",
+          "courseCode": "25VA301 / 25VA302",
+          "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
+          "faculty": "VK/MR. SUNIL/DR. VIPIN",
+          "venue": "B1-KC-401/B2-KC402/CC-KC-404",
           "group": null,
-          "type": "Lecture"
+          "type": "Elective"
         },
         {
           "day": "Tuesday",
@@ -905,7 +891,7 @@
           "courseCode": "25CS302",
           "courseName": "Operating System",
           "faculty": "YR",
-          "venue": "KC-FF-407",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Lecture"
         },
@@ -919,7 +905,7 @@
           "courseCode": "25VA309",
           "courseName": "Employability Skills (logical Reasoning , Quant, Apti etc)",
           "faculty": "SS",
-          "venue": "KC-FF-407",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Skill"
         },
@@ -932,8 +918,8 @@
           "time": "12:20-01:10",
           "courseCode": "25CS301",
           "courseName": "Object Oriented Programming Paradigm",
-          "faculty": "SK",
-          "venue": "KC-FF-407",
+          "faculty": "NP",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Lecture"
         },
@@ -944,10 +930,10 @@
           "startMin": 840,
           "endMin": 890,
           "time": "02:00-02:50",
-          "courseCode": "25CS302",
-          "courseName": "Operating System",
-          "faculty": "YR",
-          "venue": "KC-FF-407",
+          "courseCode": "25OE3XX",
+          "courseName": "Discrete Structure & Theory of Logic",
+          "faculty": "AT",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Lecture"
         },
@@ -960,7 +946,7 @@
           "time": "02:50-04:30",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "SK",
+          "faculty": "NP/Ms. Manisha",
           "venue": "LAB 23",
           "group": "G1",
           "type": "Practical"
@@ -974,8 +960,8 @@
           "time": "02:50-04:30",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "JKJ",
-          "venue": "LAB 24",
+          "faculty": "Mr. Sunil/VS",
+          "venue": "LAB 20",
           "group": "G2",
           "type": "Practical"
         },
@@ -989,7 +975,7 @@
           "courseCode": "25HU302",
           "courseName": "Technical Communication",
           "faculty": "SS",
-          "venue": "KC-FF-407",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Lecture"
         },
@@ -1000,12 +986,12 @@
           "startMin": 580,
           "endMin": 630,
           "time": "09:40-10:30",
-          "courseCode": "25VA301",
-          "courseName": "Data Visualization using Python -",
-          "faculty": "Dr. DISHA",
-          "venue": "KC-FF-407",
+          "courseCode": "25VA301 / 25VA302",
+          "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
+          "faculty": "VK/MR. SUNIL/DR. VIPIN",
+          "venue": "B1-KC-401/B2-KC402/CC-KC-404",
           "group": null,
-          "type": "Lecture"
+          "type": "Elective"
         },
         {
           "day": "Wednesday",
@@ -1016,8 +1002,8 @@
           "time": "10:40-11:30",
           "courseCode": "25CS301",
           "courseName": "Object Oriented Programming Paradigm",
-          "faculty": "SK",
-          "venue": "KC-FF-407",
+          "faculty": "NP",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Lecture"
         },
@@ -1031,7 +1017,7 @@
           "courseCode": "25OE3XX",
           "courseName": "Discrete Structure & Theory of Logic",
           "faculty": "AT",
-          "venue": "KC-FF-407",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Lecture"
         },
@@ -1045,7 +1031,7 @@
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
           "faculty": "JKJ",
-          "venue": "KC-FF-407",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Lecture"
         },
@@ -1059,7 +1045,7 @@
           "courseCode": "25CS302",
           "courseName": "Operating System",
           "faculty": "YR",
-          "venue": "KC-FF-407",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Lecture"
         },
@@ -1070,12 +1056,12 @@
           "startMin": 890,
           "endMin": 940,
           "time": "02:50-03:40",
-          "courseCode": "25CS303",
-          "courseName": "Advance Data Structure",
-          "faculty": "JKJ",
-          "venue": "KC-FF-407",
+          "courseCode": "25VA351",
+          "courseName": "FSD Workshop-I",
+          "faculty": "MS. MANISHA",
+          "venue": "KC-FF-402",
           "group": null,
-          "type": "Lecture"
+          "type": "Workshop"
         },
         {
           "day": "Wednesday",
@@ -1087,7 +1073,7 @@
           "courseCode": "25OE3XX",
           "courseName": "Discrete Structure & Theory of Logic",
           "faculty": "AT",
-          "venue": "KC-FF-407",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Lecture"
         },
@@ -1100,7 +1086,7 @@
           "time": "08:50-10:30",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "JKJ",
+          "faculty": "Mr. Sunil/VS",
           "venue": "LAB 9",
           "group": "G1",
           "type": "Practical"
@@ -1114,7 +1100,7 @@
           "time": "08:50-10:30",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "YR",
+          "faculty": "Ms. Shalini/ YR",
           "venue": "LAB 10",
           "group": "G2",
           "type": "Practical"
@@ -1129,37 +1115,23 @@
           "courseCode": "25HU302",
           "courseName": "Technical Communication",
           "faculty": "SS",
-          "venue": "KC-FF-407",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Lecture"
         },
         {
           "day": "Thursday",
           "start": "11:30",
-          "end": "12:20",
+          "end": "01:10",
           "startMin": 690,
-          "endMin": 740,
-          "time": "11:30-12:20",
+          "endMin": 790,
+          "time": "11:30-01:10",
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
           "faculty": "JKJ",
-          "venue": "KC-FF-407",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Lecture"
-        },
-        {
-          "day": "Thursday",
-          "start": "12:20",
-          "end": "01:10",
-          "startMin": 740,
-          "endMin": 790,
-          "time": "12:20-01:10",
-          "courseCode": "25VA351",
-          "courseName": "FSD Workshop-I",
-          "faculty": "CHM",
-          "venue": "KC-FF-407",
-          "group": null,
-          "type": "Workshop"
         },
         {
           "day": "Thursday",
@@ -1168,12 +1140,12 @@
           "startMin": 840,
           "endMin": 890,
           "time": "02:00-02:50",
-          "courseCode": "25VA301",
-          "courseName": "Data Visualization using Python -",
-          "faculty": "Dr. DISHA",
-          "venue": "KC-FF-407",
+          "courseCode": "25VA301 / 25VA302",
+          "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
+          "faculty": "VK/MR. SUNIL/DR. VIPIN",
+          "venue": "B1-KC-401/B2-KC402/CC-KC-404",
           "group": null,
-          "type": "Lecture"
+          "type": "Elective"
         },
         {
           "day": "Thursday",
@@ -1184,8 +1156,8 @@
           "time": "02:50-03:40",
           "courseCode": "25CS301",
           "courseName": "Object Oriented Programming Paradigm",
-          "faculty": "SK",
-          "venue": "KC-FF-407",
+          "faculty": "NP",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Lecture"
         },
@@ -1198,8 +1170,8 @@
           "time": "03:40-04:30",
           "courseCode": "25VA352",
           "courseName": "Holistic Skill & Innovation III",
-          "faculty": "Dr. Shweta Kaushik/ Dr. Vipin Sharma",
-          "venue": "KC-FF-407",
+          "faculty": "NP/Dr. VIPIN",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Other"
         },
@@ -1210,12 +1182,12 @@
           "startMin": 530,
           "endMin": 580,
           "time": "08:50-09:40",
-          "courseCode": "25VA301",
-          "courseName": "Data Visualization using Python -",
-          "faculty": "Dr. DISHA",
-          "venue": "KC-FF-407",
+          "courseCode": "25VA301 / 25VA302",
+          "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
+          "faculty": "VK/MR. SUNIL/DR. VIPIN",
+          "venue": "B1-KC-401/B2-KC402/CC-KC-404",
           "group": null,
-          "type": "Lecture"
+          "type": "Elective"
         },
         {
           "day": "Friday",
@@ -1226,8 +1198,8 @@
           "time": "09:40-10:30",
           "courseCode": "25VA351",
           "courseName": "FSD Workshop-I",
-          "faculty": "CHM",
-          "venue": "KC-FF-407",
+          "faculty": "MS. MANISHA",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Workshop"
         },
@@ -1238,10 +1210,10 @@
           "startMin": 640,
           "endMin": 690,
           "time": "10:40-11:30",
-          "courseCode": "25OE3XX",
-          "courseName": "Discrete Structure & Theory of Logic",
-          "faculty": "AT",
-          "venue": "KC-FF-407",
+          "courseCode": "25CS302",
+          "courseName": "Operating System",
+          "faculty": "YR",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Lecture"
         },
@@ -1254,8 +1226,8 @@
           "time": "11:30-12:20",
           "courseCode": "25VA351",
           "courseName": "FSD Workshop-I",
-          "faculty": "CHM",
-          "venue": "KC-FF-407",
+          "faculty": "MS. MANISHA",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Workshop"
         },
@@ -1268,8 +1240,8 @@
           "time": "12:20-01:10",
           "courseCode": "25CS301",
           "courseName": "Object Oriented Programming Paradigm",
-          "faculty": "SK",
-          "venue": "KC-FF-407",
+          "faculty": "NP",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Lecture"
         },
@@ -1283,7 +1255,7 @@
           "courseCode": "25OE3XX",
           "courseName": "Discrete Structure & Theory of Logic",
           "faculty": "AT",
-          "venue": "KC-FF-407",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Lecture"
         },
@@ -1297,7 +1269,7 @@
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
           "faculty": "JKJ",
-          "venue": "KC-FF-407",
+          "venue": "KC-FF-402",
           "group": null,
           "type": "Lecture"
         }
@@ -1315,11 +1287,11 @@
         "section": "23",
         "session": "2026-27, ODD Semester",
         "effectiveFrom": "27.07.2026",
-        "classroom": "AB-FF-106",
+        "classroom": "KC-FF-404",
         "programLeader": "Ms. Tripti Panday",
         "mentors": [
-          "Mr. Shashank Saroop",
-          "Ms. Jyoti Sharma"
+          "Mr. Sunil Kumar",
+          "Ms. Manisha"
         ]
       },
       "days": [
@@ -1349,7 +1321,7 @@
         {
           "code": "25CS351",
           "name": "Object Oriented Programming Paradigm Lab",
-          "faculty": "Ms. Anita Rani (AR)"
+          "faculty": "Ms. Anita Rani (AR)/Ms. Manisha"
         },
         {
           "code": "25CS301",
@@ -1369,12 +1341,12 @@
         {
           "code": "25CS353",
           "name": "Advanced Data Structure Lab",
-          "faculty": "Ms. Jyoti Singh (JS)"
+          "faculty": "Ms. Sonal Nagariya (SN)"
         },
         {
           "code": "25CS303",
           "name": "Advance Data Structure",
-          "faculty": "Ms. Jyoti Singh (JS)"
+          "faculty": "Ms. Sonal Nagariya(SN)"
         },
         {
           "code": "25VA351",
@@ -1383,8 +1355,8 @@
         },
         {
           "code": "25VA301",
-          "name": "Data Visualization using Python -",
-          "faculty": ""
+          "name": "Data Visualization using Python",
+          "faculty": "Mr. Vikky(VK)/ Mr. Sunil"
         },
         {
           "code": "25VA309",
@@ -1393,13 +1365,13 @@
         },
         {
           "code": "25VA302",
-          "name": "Fundamentals of Cloud Computing -",
-          "faculty": ""
+          "name": "Fundamentals of Cloud Computing",
+          "faculty": "Dr. Vipin"
         },
         {
           "code": "25VA352",
           "name": "Holistic Skill & Innovation III",
-          "faculty": "Mr. Shashank Saroop/ Ms. Jyoti Sharma"
+          "faculty": "Mr. Sunil/ Ms. Manisha"
         },
         {
           "code": "25HU302",
@@ -1422,8 +1394,8 @@
           "time": "08:50-09:40",
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
-          "faculty": "JS",
-          "venue": "KC 404",
+          "faculty": "SN",
+          "venue": "KC-FF-404",
           "group": null,
           "type": "Lecture"
         },
@@ -1437,7 +1409,7 @@
           "courseCode": "25CS302",
           "courseName": "Operating System",
           "faculty": "VR",
-          "venue": "KC 404",
+          "venue": "KC-FF-404",
           "group": null,
           "type": "Lecture"
         },
@@ -1450,8 +1422,8 @@
           "time": "10:40-11:30",
           "courseCode": "25VA351",
           "courseName": "FSD Workshop-I",
-          "faculty": "Ms. BEENA",
-          "venue": "KC 407",
+          "faculty": "Mr. Rishabh",
+          "venue": "KC-FF-404",
           "group": null,
           "type": "Workshop"
         },
@@ -1465,7 +1437,7 @@
           "courseCode": "25HU302",
           "courseName": "Technical Communication",
           "faculty": "SS",
-          "venue": "KC 407",
+          "venue": "KC-FF-404",
           "group": null,
           "type": "Lecture"
         },
@@ -1478,7 +1450,7 @@
           "time": "12:20-01:10",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "VR",
+          "faculty": "VR/VS",
           "venue": "LAB 23",
           "group": "G1",
           "type": "Practical"
@@ -1492,8 +1464,8 @@
           "time": "12:20-01:10",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "JS/Ms. Manisha",
-          "venue": "LAB 24",
+          "faculty": "SN/RJ",
+          "venue": "LAB 20",
           "group": "G2",
           "type": "Practical"
         },
@@ -1506,7 +1478,7 @@
           "time": "02:00-02:50",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "VR",
+          "faculty": "VR/VS",
           "venue": "LAB 23",
           "group": "G1",
           "type": "Practical"
@@ -1520,8 +1492,8 @@
           "time": "02:00-02:50",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "JS/ Ms. Manisha",
-          "venue": "LAB 24",
+          "faculty": "SN/RJ",
+          "venue": "LAB 20",
           "group": "G2",
           "type": "Practical"
         },
@@ -1535,7 +1507,7 @@
           "courseCode": "25OE3XX",
           "courseName": "Discrete Structure & Theory of Logic",
           "faculty": "NG",
-          "venue": "KC 302",
+          "venue": "KC-FF-404",
           "group": null,
           "type": "Lecture"
         },
@@ -1546,10 +1518,10 @@
           "startMin": 940,
           "endMin": 990,
           "time": "03:40-04:30",
-          "courseCode": "25CS303",
-          "courseName": "Advance Data Structure",
-          "faculty": "JS",
-          "venue": "KC 302",
+          "courseCode": "25CS302",
+          "courseName": "Operating System",
+          "faculty": "VR",
+          "venue": "KC-FF-404",
           "group": null,
           "type": "Lecture"
         },
@@ -1560,12 +1532,12 @@
           "startMin": 530,
           "endMin": 580,
           "time": "08:50-09:40",
-          "courseCode": "25VA302",
-          "courseName": "Fundamentals of Cloud Computing -",
-          "faculty": "Dr. VIPIN",
-          "venue": "KC 305",
+          "courseCode": "25VA301 / 25VA302",
+          "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
+          "faculty": "VK/MR. SUNIL/DR. VIPIN",
+          "venue": "B1-KC-401/B2-KC402/CC-KC-404",
           "group": null,
-          "type": "Lecture"
+          "type": "Elective"
         },
         {
           "day": "Tuesday",
@@ -1576,8 +1548,8 @@
           "time": "09:40-10:30",
           "courseCode": "25VA351",
           "courseName": "FSD Workshop-I",
-          "faculty": "Ms. BEENA",
-          "venue": "KC 305",
+          "faculty": "Mr. Rishabh",
+          "venue": "KC-FF-404",
           "group": null,
           "type": "Workshop"
         },
@@ -1591,7 +1563,7 @@
           "courseCode": "25OE3XX",
           "courseName": "Discrete Structure & Theory of Logic",
           "faculty": "NG",
-          "venue": "KC 304",
+          "venue": "KC-FF-404",
           "group": null,
           "type": "Lecture"
         },
@@ -1605,7 +1577,7 @@
           "courseCode": "25CS301",
           "courseName": "Object Oriented Programming Paradigm",
           "faculty": "AR",
-          "venue": "KC 304",
+          "venue": "KC-FF-404",
           "group": null,
           "type": "Lecture"
         },
@@ -1618,8 +1590,8 @@
           "time": "12:20-01:10",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "JS/ Ms. Manisha",
-          "venue": "LAB 24",
+          "faculty": "SN/RJ",
+          "venue": "LAB 20",
           "group": "G1",
           "type": "Practical"
         },
@@ -1632,7 +1604,7 @@
           "time": "12:20-01:10",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "AR",
+          "faculty": "Ms. Manisha/JKJ",
           "venue": "LAB 23",
           "group": "G2",
           "type": "Practical"
@@ -1646,8 +1618,8 @@
           "time": "02:00-02:50",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "JS/Ms. Manisha",
-          "venue": "LAB 24",
+          "faculty": "SN/RJ",
+          "venue": "LAB 20",
           "group": "G1",
           "type": "Practical"
         },
@@ -1660,7 +1632,7 @@
           "time": "02:00-02:50",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "AR",
+          "faculty": "Ms. Manisha/JKJ",
           "venue": "LAB 23",
           "group": "G2",
           "type": "Practical"
@@ -1675,7 +1647,7 @@
           "courseCode": "VA",
           "courseName": "Verbal Ability",
           "faculty": "AT",
-          "venue": "KC 407",
+          "venue": "KC-FF-404",
           "group": null,
           "type": "Skill"
         },
@@ -1689,7 +1661,7 @@
           "courseCode": "25HU302",
           "courseName": "Technical Communication",
           "faculty": "SS",
-          "venue": "KC 407",
+          "venue": "KC-FF-404",
           "group": null,
           "type": "Lecture"
         },
@@ -1703,7 +1675,7 @@
           "courseCode": "25OE3XX",
           "courseName": "Discrete Structure & Theory of Logic",
           "faculty": "NG",
-          "venue": "KC 302",
+          "venue": "KC-FF-404",
           "group": null,
           "type": "Lecture"
         },
@@ -1714,12 +1686,12 @@
           "startMin": 580,
           "endMin": 630,
           "time": "09:40-10:30",
-          "courseCode": "25VA302",
-          "courseName": "Fundamentals of Cloud Computing -",
-          "faculty": "Dr.VIPIN",
-          "venue": "KC 302",
+          "courseCode": "25VA301 / 25VA302",
+          "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
+          "faculty": "VK/MR. SUNIL/DR. VIPIN",
+          "venue": "B1-KC-401/B2-KC402/CC-KC-404",
           "group": null,
-          "type": "Lecture"
+          "type": "Elective"
         },
         {
           "day": "Wednesday",
@@ -1730,24 +1702,38 @@
           "time": "10:40-11:30",
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
-          "faculty": "JS KC XXX",
-          "venue": "AB-FF-106",
+          "faculty": "SN",
+          "venue": "KC-FF-404",
           "group": null,
           "type": "Lecture"
         },
         {
           "day": "Wednesday",
           "start": "11:30",
-          "end": "01:10",
+          "end": "12:20",
           "startMin": 690,
-          "endMin": 790,
-          "time": "11:30-01:10",
+          "endMin": 740,
+          "time": "11:30-12:20",
           "courseCode": "25VA351",
           "courseName": "FSD Workshop-I",
-          "faculty": "Ms. BEENA",
-          "venue": "KC 404",
+          "faculty": "Mr. Rishabh",
+          "venue": "KC-FF-404",
           "group": null,
           "type": "Workshop"
+        },
+        {
+          "day": "Wednesday",
+          "start": "12:20",
+          "end": "01:10",
+          "startMin": 740,
+          "endMin": 790,
+          "time": "12:20-01:10",
+          "courseCode": "25CS301",
+          "courseName": "Object Oriented Programming Paradigm",
+          "faculty": "AR",
+          "venue": "KC-FF-404",
+          "group": null,
+          "type": "Lecture"
         },
         {
           "day": "Wednesday",
@@ -1756,66 +1742,38 @@
           "startMin": 840,
           "endMin": 890,
           "time": "02:00-02:50",
-          "courseCode": "25CS302",
-          "courseName": "Operating System",
-          "faculty": "VR",
-          "venue": "KC XXX",
+          "courseCode": "25CS301",
+          "courseName": "Object Oriented Programming Paradigm",
+          "faculty": "AR",
+          "venue": "KC-FF-404",
           "group": null,
           "type": "Lecture"
         },
         {
           "day": "Wednesday",
           "start": "02:50",
-          "end": "03:40",
+          "end": "04:30",
           "startMin": 890,
-          "endMin": 940,
-          "time": "02:50-03:40",
+          "endMin": 990,
+          "time": "02:50-04:30",
           "courseCode": "25CS302",
           "courseName": "Operating System",
           "faculty": "VR",
-          "venue": "KC 401",
-          "group": null,
-          "type": "Lecture"
-        },
-        {
-          "day": "Wednesday",
-          "start": "03:40",
-          "end": "04:30",
-          "startMin": 940,
-          "endMin": 990,
-          "time": "03:40-04:30",
-          "courseCode": "25CS301",
-          "courseName": "Object Oriented Programming Paradigm",
-          "faculty": "AR",
-          "venue": "KC 401",
+          "venue": "KC-FF-404",
           "group": null,
           "type": "Lecture"
         },
         {
           "day": "Thursday",
           "start": "08:50",
-          "end": "09:40",
-          "startMin": 530,
-          "endMin": 580,
-          "time": "08:50-09:40",
-          "courseCode": "25CS302",
-          "courseName": "Operating System",
-          "faculty": "VR",
-          "venue": "KC 305",
-          "group": null,
-          "type": "Lecture"
-        },
-        {
-          "day": "Thursday",
-          "start": "09:40",
           "end": "10:30",
-          "startMin": 580,
+          "startMin": 530,
           "endMin": 630,
-          "time": "09:40-10:30",
+          "time": "08:50-10:30",
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
-          "faculty": "JS",
-          "venue": "KC 305",
+          "faculty": "SN",
+          "venue": "KC-FF-404",
           "group": null,
           "type": "Lecture"
         },
@@ -1826,12 +1784,12 @@
           "startMin": 640,
           "endMin": 690,
           "time": "10:40-11:30",
-          "courseCode": "25VA352",
-          "courseName": "Holistic Skill & Innovation III",
-          "faculty": "Mr. Shashank Saroop/ Ms. Jyoti Sharma",
-          "venue": "Lab 23(G1)/ Lab 24(G2)",
-          "group": "G1",
-          "type": "Other"
+          "courseCode": "25OE3XX",
+          "courseName": "Discrete Structure & Theory of Logic",
+          "faculty": "NG",
+          "venue": "KC-FF-404",
+          "group": null,
+          "type": "Lecture"
         },
         {
           "day": "Thursday",
@@ -1843,7 +1801,7 @@
           "courseCode": "25HU302",
           "courseName": "Technical Communication",
           "faculty": "SS",
-          "venue": "KC 610",
+          "venue": "KC-FF-404",
           "group": null,
           "type": "Lecture"
         },
@@ -1854,12 +1812,12 @@
           "startMin": 740,
           "endMin": 790,
           "time": "12:20-01:10",
-          "courseCode": "25CS301",
-          "courseName": "Object Oriented Programming Paradigm",
-          "faculty": "AR",
-          "venue": "KC 610",
+          "courseCode": "25VA351",
+          "courseName": "FSD Workshop-I",
+          "faculty": "Mr. Rishabh",
+          "venue": "KC-FF-404",
           "group": null,
-          "type": "Lecture"
+          "type": "Workshop"
         },
         {
           "day": "Thursday",
@@ -1868,12 +1826,12 @@
           "startMin": 840,
           "endMin": 890,
           "time": "02:00-02:50",
-          "courseCode": "25VA302",
-          "courseName": "Fundamentals of Cloud Computing -",
-          "faculty": "Dr.VIPIN",
-          "venue": "KC XXX",
+          "courseCode": "25VA301 / 25VA302",
+          "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
+          "faculty": "VK/MR. SUNIL/DR. VIPIN",
+          "venue": "B1-KC-401/B2-KC402/CC-KC-404",
           "group": null,
-          "type": "Lecture"
+          "type": "Elective"
         },
         {
           "day": "Thursday",
@@ -1884,8 +1842,8 @@
           "time": "02:50-03:40",
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
-          "faculty": "JS",
-          "venue": "KC 304",
+          "faculty": "SN",
+          "venue": "KC-FF-404",
           "group": null,
           "type": "Lecture"
         },
@@ -1899,7 +1857,7 @@
           "courseCode": "25CS301",
           "courseName": "Object Oriented Programming Paradigm",
           "faculty": "AR",
-          "venue": "KC 304",
+          "venue": "KC-FF-404",
           "group": null,
           "type": "Lecture"
         },
@@ -1910,12 +1868,12 @@
           "startMin": 530,
           "endMin": 580,
           "time": "08:50-09:40",
-          "courseCode": "25VA302",
-          "courseName": "Fundamentals of Cloud Computing -",
-          "faculty": "Dr.VIPIN",
-          "venue": "KC 305",
+          "courseCode": "25VA301 / 25VA302",
+          "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
+          "faculty": "VK/MR. SUNIL/DR. VIPIN",
+          "venue": "B1-KC-401/B2-KC402/CC-KC-404",
           "group": null,
-          "type": "Lecture"
+          "type": "Elective"
         },
         {
           "day": "Friday",
@@ -1927,7 +1885,7 @@
           "courseCode": "25OE3XX",
           "courseName": "Discrete Structure & Theory of Logic",
           "faculty": "NG",
-          "venue": "KC 305",
+          "venue": "KC-FF-404",
           "group": null,
           "type": "Lecture"
         },
@@ -1941,7 +1899,7 @@
           "courseCode": "25VA309",
           "courseName": "Employability Skills (logical Reasoning , Quant, Apti etc)",
           "faculty": "SS",
-          "venue": "KC 302",
+          "venue": "KC-FF-404",
           "group": null,
           "type": "Skill"
         },
@@ -1954,8 +1912,8 @@
           "time": "12:20-01:10",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "AR",
-          "venue": "LAB 24",
+          "faculty": "AR/Ms. Manisha",
+          "venue": "LAB 20",
           "group": "G1",
           "type": "Practical"
         },
@@ -1968,7 +1926,7 @@
           "time": "12:20-01:10",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "VR",
+          "faculty": "VR/Ms. ISHIKA",
           "venue": "LAB 23",
           "group": "G2",
           "type": "Practical"
@@ -1982,8 +1940,8 @@
           "time": "02:00-02:50",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "AR",
-          "venue": "LAB 24",
+          "faculty": "AR/Ms. Manisha",
+          "venue": "LAB 20",
           "group": "G1",
           "type": "Practical"
         },
@@ -1996,7 +1954,7 @@
           "time": "02:00-02:50",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "VR",
+          "faculty": "VR/Ms. ISHIKA",
           "venue": "LAB 23",
           "group": "G2",
           "type": "Practical"
@@ -2010,8 +1968,8 @@
           "time": "02:50-03:40",
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
-          "faculty": "JS",
-          "venue": "KC 304",
+          "faculty": "SN",
+          "venue": "KC-FF-404",
           "group": null,
           "type": "Lecture"
         },
@@ -2022,12 +1980,12 @@
           "startMin": 940,
           "endMin": 990,
           "time": "03:40-04:30",
-          "courseCode": "25OE3XX",
-          "courseName": "Discrete Structure & Theory of Logic",
-          "faculty": "NG",
-          "venue": "KC 304",
+          "courseCode": "25VA352",
+          "courseName": "Holistic Skill & Innovation III",
+          "faculty": "SK/Ms. Manisha",
+          "venue": "KC-FF-404",
           "group": null,
-          "type": "Lecture"
+          "type": "Other"
         }
       ]
     },
@@ -2043,11 +2001,11 @@
         "section": "24",
         "session": "2026-27, ODD Semester",
         "effectiveFrom": "27.07.2026",
-        "classroom": "KC-FF-408",
+        "classroom": "KC-FF-405",
         "programLeader": "Ms. Shaili Gupta",
         "mentors": [
-          "Ms. Shaili Gupta",
-          "Ms. Neha Gaur"
+          "Ms. Neha Gaur",
+          "Ms. Ishika Kaur"
         ]
       },
       "days": [
@@ -2077,12 +2035,12 @@
         {
           "code": "25CS351",
           "name": "Object Oriented Programming Paradigm Lab",
-          "faculty": "Dr. Shweta Kaushik (SK)"
+          "faculty": "Ms. Neha Paliwal"
         },
         {
           "code": "25CS301",
           "name": "Object Oriented Programming Paradigm",
-          "faculty": "Dr. Shweta Kaushik (SK)"
+          "faculty": "Ms. Neha Paliwal (NP)"
         },
         {
           "code": "25CS352",
@@ -2097,7 +2055,7 @@
         {
           "code": "25CS353",
           "name": "Advanced Data Structure Lab",
-          "faculty": "Ms. Shaili Gupta (SG)"
+          "faculty": "Ms. Shaili Gupta (SG)/Dr. Seema"
         },
         {
           "code": "25CS303",
@@ -2111,8 +2069,8 @@
         },
         {
           "code": "25VA301",
-          "name": "Data Visualization using Python -",
-          "faculty": ""
+          "name": "Data Visualization using Python",
+          "faculty": "Mr. Prashant Kr. Singh(PKS)/ Mr. Vikky(VK)"
         },
         {
           "code": "25VA309",
@@ -2121,13 +2079,13 @@
         },
         {
           "code": "25VA302",
-          "name": "Fundamentals of Cloud Computing -",
-          "faculty": ""
+          "name": "Fundamentals of Cloud Computing",
+          "faculty": "Dr. Vipin/ Dr. Shruti Gupta"
         },
         {
           "code": "25VA352",
           "name": "Holistic Skill & Innovation III",
-          "faculty": "Ms. Shaili Gupta / Ms. Neha Gaur"
+          "faculty": "Ms. Neha Gaur/Ms. Ishika"
         },
         {
           "code": "25HU302",
@@ -2150,7 +2108,7 @@
           "time": "08:50-10:30",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "SK",
+          "faculty": "NP/AC",
           "venue": "LAB 9",
           "group": "G1",
           "type": "Practical"
@@ -2164,7 +2122,7 @@
           "time": "08:50-10:30",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "SG",
+          "faculty": "SG /Dr. SEEMA",
           "venue": "LAB 10",
           "group": "G2",
           "type": "Practical"
@@ -2179,7 +2137,7 @@
           "courseCode": "25OE3XX",
           "courseName": "Discrete Structure & Theory of Logic",
           "faculty": "NG",
-          "venue": "KC-FF-408",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Lecture"
         },
@@ -2193,7 +2151,7 @@
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
           "faculty": "SG",
-          "venue": "KC-FF-408",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Lecture"
         },
@@ -2204,12 +2162,12 @@
           "startMin": 740,
           "endMin": 790,
           "time": "12:20-01:10",
-          "courseCode": "25VA301",
-          "courseName": "Data Visualization using Python -",
-          "faculty": "PKS",
-          "venue": "KC-FF-408",
+          "courseCode": "25VA301 / 25VA302",
+          "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
+          "faculty": "PKS/VK/DR. VIPIN/HOD",
+          "venue": "B1-KC405/B2-KC407/CC-KC 408",
           "group": null,
-          "type": "Lecture"
+          "type": "Elective"
         },
         {
           "day": "Monday",
@@ -2220,8 +2178,8 @@
           "time": "02:00-02:50",
           "courseCode": "25CS301",
           "courseName": "Object Oriented Programming Paradigm",
-          "faculty": "SK",
-          "venue": "KC-FF-408",
+          "faculty": "NP",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Lecture"
         },
@@ -2235,7 +2193,7 @@
           "courseCode": "25HU302",
           "courseName": "Technical Communication",
           "faculty": "SS",
-          "venue": "KC-FF-408",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Lecture"
         },
@@ -2249,7 +2207,7 @@
           "courseCode": "25CS302",
           "courseName": "Operating System",
           "faculty": "Ms. KOMAL",
-          "venue": "KC-FF-408",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Lecture"
         },
@@ -2263,7 +2221,7 @@
           "courseCode": "25VA351",
           "courseName": "FSD Workshop-I",
           "faculty": "Ms. SATWIK",
-          "venue": "KC-FF-408",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Workshop"
         },
@@ -2276,8 +2234,8 @@
           "time": "09:40-10:30",
           "courseCode": "25CS301",
           "courseName": "Object Oriented Programming Paradigm",
-          "faculty": "SK",
-          "venue": "KC-FF-408",
+          "faculty": "NP",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Lecture"
         },
@@ -2291,7 +2249,7 @@
           "courseCode": "25VA351",
           "courseName": "FSD Workshop-I",
           "faculty": "Ms. SATWIK",
-          "venue": "KC-FF-408",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Workshop"
         },
@@ -2305,7 +2263,7 @@
           "courseCode": "25OE3XX",
           "courseName": "Discrete Structure & Theory of Logic",
           "faculty": "NG",
-          "venue": "KC-FF-408",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Lecture"
         },
@@ -2319,7 +2277,7 @@
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
           "faculty": "SG",
-          "venue": "KC-FF-408",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Lecture"
         },
@@ -2333,7 +2291,7 @@
           "courseCode": "25CS302",
           "courseName": "Operating System",
           "faculty": "Ms. KOMAL",
-          "venue": "KC-FF-408",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Lecture"
         },
@@ -2344,12 +2302,12 @@
           "startMin": 890,
           "endMin": 940,
           "time": "02:50-03:40",
-          "courseCode": "25VA301",
-          "courseName": "Data Visualization using Python -",
-          "faculty": "PKS",
-          "venue": "KC-FF-408",
+          "courseCode": "25VA301 / 25VA302",
+          "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
+          "faculty": "PKS/VK/DR. VIPIN/HOD",
+          "venue": "B1-KC405/B2-KC407/CC-KC 408",
           "group": null,
-          "type": "Lecture"
+          "type": "Elective"
         },
         {
           "day": "Tuesday",
@@ -2361,7 +2319,7 @@
           "courseCode": "25OE3XX",
           "courseName": "Discrete Structure & Theory of Logic",
           "faculty": "NG",
-          "venue": "KC-FF-408",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Lecture"
         },
@@ -2374,7 +2332,7 @@
           "time": "08:50-10:30",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "Ms. KOMAL",
+          "faculty": "Ms. KOMAL/AG",
           "venue": "LAB 10",
           "group": "G1",
           "type": "Practical"
@@ -2388,7 +2346,7 @@
           "time": "08:50-10:30",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "SK",
+          "faculty": "NP/AC",
           "venue": "LAB 9",
           "group": "G2",
           "type": "Practical"
@@ -2403,7 +2361,7 @@
           "courseCode": "25HU302",
           "courseName": "Technical Communication",
           "faculty": "SS",
-          "venue": "KC-FF-408",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Lecture"
         },
@@ -2417,7 +2375,7 @@
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
           "faculty": "SG",
-          "venue": "KC-FF-408",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Lecture"
         },
@@ -2430,8 +2388,8 @@
           "time": "12:20-01:10",
           "courseCode": "25CS301",
           "courseName": "Object Oriented Programming Paradigm",
-          "faculty": "SK",
-          "venue": "KC-FF-408",
+          "faculty": "NP",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Lecture"
         },
@@ -2445,7 +2403,7 @@
           "courseCode": "VA",
           "courseName": "Verbal Ability",
           "faculty": "AT",
-          "venue": "KC-FF-408",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Skill"
         },
@@ -2456,10 +2414,10 @@
           "startMin": 890,
           "endMin": 940,
           "time": "02:50-03:40",
-          "courseCode": "25CS303",
-          "courseName": "Advance Data Structure",
-          "faculty": "SG",
-          "venue": "KC-FF-408",
+          "courseCode": "25OE3XX",
+          "courseName": "Discrete Structure & Theory of Logic",
+          "faculty": "NG",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Lecture"
         },
@@ -2470,10 +2428,10 @@
           "startMin": 940,
           "endMin": 990,
           "time": "03:40-04:30",
-          "courseCode": "25OE3XX",
-          "courseName": "Discrete Structure & Theory of Logic",
-          "faculty": "NG",
-          "venue": "KC-FF-408",
+          "courseCode": "25CS303",
+          "courseName": "Advance Data Structure",
+          "faculty": "SG",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Lecture"
         },
@@ -2484,12 +2442,12 @@
           "startMin": 530,
           "endMin": 580,
           "time": "08:50-09:40",
-          "courseCode": "25VA301",
-          "courseName": "Data Visualization using Python -",
-          "faculty": "PKS",
-          "venue": "KC-FF-408",
+          "courseCode": "25VA301 / 25VA302",
+          "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
+          "faculty": "PKS/VK/DR. VIPIN/HOD",
+          "venue": "B1-KC405/B2-KC407/CC-KC 408",
           "group": null,
-          "type": "Lecture"
+          "type": "Elective"
         },
         {
           "day": "Thursday",
@@ -2501,7 +2459,7 @@
           "courseCode": "25CS302",
           "courseName": "Operating System",
           "faculty": "KOMAL",
-          "venue": "KC-FF-408",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Lecture"
         },
@@ -2515,7 +2473,7 @@
           "courseCode": "25VA351",
           "courseName": "FSD Workshop-I",
           "faculty": "Ms. SATWIK",
-          "venue": "KC-FF-408",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Workshop"
         },
@@ -2529,7 +2487,7 @@
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
           "faculty": "SG",
-          "venue": "KC-FF-408",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Lecture"
         },
@@ -2543,7 +2501,7 @@
           "courseCode": "25OE3XX",
           "courseName": "Discrete Structure & Theory of Logic",
           "faculty": "NG",
-          "venue": "KC-FF-408",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Lecture"
         },
@@ -2557,7 +2515,7 @@
           "courseCode": "25CS302",
           "courseName": "Operating System",
           "faculty": "Ms. KOMAL",
-          "venue": "KC-FF-408",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Lecture"
         },
@@ -2570,8 +2528,8 @@
           "time": "03:40-04:30",
           "courseCode": "25VA352",
           "courseName": "Holistic Skill & Innovation III",
-          "faculty": "Ms. Shaili Gupta / Ms. Neha Gaur",
-          "venue": "KC-FF-408",
+          "faculty": "NG/Ishika",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Other"
         },
@@ -2584,8 +2542,8 @@
           "time": "08:50-09:40",
           "courseCode": "25CS301",
           "courseName": "Object Oriented Programming Paradigm",
-          "faculty": "SK",
-          "venue": "KC-FF-408",
+          "faculty": "NP",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Lecture"
         },
@@ -2599,7 +2557,7 @@
           "courseCode": "25HU302",
           "courseName": "Technical Communication",
           "faculty": "SS",
-          "venue": "KC-FF-408",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Lecture"
         },
@@ -2612,7 +2570,7 @@
           "time": "10:40-12:20",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "SG",
+          "faculty": "SG /Dr. SEEMA",
           "venue": "LAB 9",
           "group": "G1",
           "type": "Practical"
@@ -2626,7 +2584,7 @@
           "time": "10:40-12:20",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "Ms. KOMAL",
+          "faculty": "Ms. KOMAL/AG",
           "venue": "LAB 10",
           "group": "G2",
           "type": "Practical"
@@ -2641,7 +2599,7 @@
           "courseCode": "25VA351",
           "courseName": "FSD Workshop-I",
           "faculty": "Ms. SATWIK",
-          "venue": "KC-FF-408",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Workshop"
         },
@@ -2652,12 +2610,12 @@
           "startMin": 840,
           "endMin": 890,
           "time": "02:00-02:50",
-          "courseCode": "25VA301",
-          "courseName": "Data Visualization using Python -",
-          "faculty": "PKS",
-          "venue": "KC-FF-408",
+          "courseCode": "25VA301 / 25VA302",
+          "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
+          "faculty": "PKS/VK/DR. VIPIN/HOD",
+          "venue": "B1-KC405/B2-KC407/CC-KC 408",
           "group": null,
-          "type": "Lecture"
+          "type": "Elective"
         },
         {
           "day": "Friday",
@@ -2669,7 +2627,7 @@
           "courseCode": "25VA309",
           "courseName": "Employability Skills (logical Reasoning , Quant, Apti etc)",
           "faculty": "SS",
-          "venue": "KC-FF-408",
+          "venue": "KC-FF-405",
           "group": null,
           "type": "Skill"
         }
@@ -2687,7 +2645,7 @@
         "section": "25",
         "session": "2026-27, ODD Semester",
         "effectiveFrom": "27.07.2026",
-        "classroom": "KC-SF-610",
+        "classroom": "KC-FF-407",
         "programLeader": "Ms. Shaili Gupta",
         "mentors": [
           "Ms. Yashi Rastogi",
@@ -2721,7 +2679,7 @@
         {
           "code": "25CS351",
           "name": "Object Oriented Programming Paradigm Lab",
-          "faculty": "Mr. Vaibhav Ranjan (VR)"
+          "faculty": "Ms. Manisha"
         },
         {
           "code": "25CS301",
@@ -2731,7 +2689,7 @@
         {
           "code": "25CS352",
           "name": "Operating System Lab",
-          "faculty": "Ms. Yashi Rastogi (YR)"
+          "faculty": "Ms. Yashi Rastogi (YR)/Dr. Seema"
         },
         {
           "code": "25CS302",
@@ -2741,12 +2699,12 @@
         {
           "code": "25CS353",
           "name": "Advanced Data Structure Lab",
-          "faculty": "Ms. Apoorva Singh (AS)"
+          "faculty": "Ms. SHALINI/ JKJ"
         },
         {
           "code": "25CS303",
           "name": "Advance Data Structure",
-          "faculty": "Ms. Apoorva Singh (AS)"
+          "faculty": "Ms. SHALINI"
         },
         {
           "code": "25VA351",
@@ -2755,8 +2713,8 @@
         },
         {
           "code": "25VA301",
-          "name": "Data Visualization using Python -",
-          "faculty": ""
+          "name": "Data Visualization using Python",
+          "faculty": "Mr. Prashant Kr. Singh(PKS)/ Mr. Vikky(VK)"
         },
         {
           "code": "25VA309",
@@ -2765,8 +2723,8 @@
         },
         {
           "code": "25VA302",
-          "name": "Fundamentals of Cloud Computing -",
-          "faculty": ""
+          "name": "Fundamentals of Cloud Computing",
+          "faculty": "Dr. Vipin/ Dr. Shruti Gupta"
         },
         {
           "code": "25VA352",
@@ -2792,10 +2750,10 @@
           "startMin": 530,
           "endMin": 580,
           "time": "08:50-09:40",
-          "courseCode": "25CS302",
-          "courseName": "Operating System",
-          "faculty": "YR",
-          "venue": "KC-SF-610",
+          "courseCode": "25CS303",
+          "courseName": "Advance Data Structure",
+          "faculty": "Ms. SHALINI",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Lecture"
         },
@@ -2809,7 +2767,7 @@
           "courseCode": "25VA351",
           "courseName": "FSD Workshop-I",
           "faculty": "Ms. SATWIK",
-          "venue": "KC-SF-610",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Workshop"
         },
@@ -2823,7 +2781,7 @@
           "courseCode": "25HU302",
           "courseName": "Technical Communication",
           "faculty": "AT",
-          "venue": "KC-SF-610",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Lecture"
         },
@@ -2837,7 +2795,7 @@
           "courseCode": "25CS301",
           "courseName": "Object Oriented Programming Paradigm",
           "faculty": "VR",
-          "venue": "KC-SF-610",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Lecture"
         },
@@ -2848,24 +2806,38 @@
           "startMin": 740,
           "endMin": 790,
           "time": "12:20-01:10",
-          "courseCode": "25VA301",
-          "courseName": "Data Visualization using Python -",
-          "faculty": "VK",
-          "venue": "KC-SF-610",
+          "courseCode": "25VA301 / 25VA302",
+          "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
+          "faculty": "PKS/VK/DR. VIPIN/HOD",
+          "venue": "B1-KC405/B2-KC407/CC-KC 408",
+          "group": null,
+          "type": "Elective"
+        },
+        {
+          "day": "Monday",
+          "start": "02:00",
+          "end": "02:50",
+          "startMin": 840,
+          "endMin": 890,
+          "time": "02:00-02:50",
+          "courseCode": "25CS302",
+          "courseName": "Operating System",
+          "faculty": "YR",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Lecture"
         },
         {
           "day": "Monday",
-          "start": "02:00",
+          "start": "02:50",
           "end": "03:40",
-          "startMin": 840,
+          "startMin": 890,
           "endMin": 940,
-          "time": "02:00-03:40",
+          "time": "02:50-03:40",
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
-          "faculty": "AS",
-          "venue": "KC-SF-610",
+          "faculty": "Ms. SHALINI",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Lecture"
         },
@@ -2879,7 +2851,7 @@
           "courseCode": "25OE3XX",
           "courseName": "Discrete Structure & Theory of Logic",
           "faculty": "NG",
-          "venue": "KC-SF-610",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Lecture"
         },
@@ -2893,7 +2865,7 @@
           "courseCode": "25OE3XX",
           "courseName": "Discrete Structure & Theory of Logic",
           "faculty": "NG",
-          "venue": "KC-SF-610",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Lecture"
         },
@@ -2907,7 +2879,7 @@
           "courseCode": "25HU302",
           "courseName": "Technical Communication",
           "faculty": "AT",
-          "venue": "KC-SF-610",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Lecture"
         },
@@ -2920,7 +2892,7 @@
           "time": "10:40-12:20",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "YR",
+          "faculty": "DR. SEEMA/ YR",
           "venue": "LAB 10",
           "group": "G1",
           "type": "Practical"
@@ -2934,7 +2906,7 @@
           "time": "10:40-12:20",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "VR/Ms. MANISHA",
+          "faculty": "Ms. MANISHA/VAS",
           "venue": "LAB 9",
           "group": "G2",
           "type": "Practical"
@@ -2948,8 +2920,8 @@
           "time": "12:20-01:10",
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
-          "faculty": "AS",
-          "venue": "KC-SF-610",
+          "faculty": "Ms. SHALINI",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Lecture"
         },
@@ -2963,7 +2935,7 @@
           "courseCode": "25CS301",
           "courseName": "Object Oriented Programming Paradigm",
           "faculty": "VR",
-          "venue": "KC-SF-610",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Lecture"
         },
@@ -2974,12 +2946,12 @@
           "startMin": 890,
           "endMin": 940,
           "time": "02:50-03:40",
-          "courseCode": "25VA301",
-          "courseName": "Data Visualization using Python -",
-          "faculty": "VK",
-          "venue": "KC-SF-610",
+          "courseCode": "25VA301 / 25VA302",
+          "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
+          "faculty": "PKS/VK/DR. VIPIN/HOD",
+          "venue": "B1-KC405/B2-KC407/CC-KC 408",
           "group": null,
-          "type": "Lecture"
+          "type": "Elective"
         },
         {
           "day": "Tuesday",
@@ -2991,7 +2963,7 @@
           "courseCode": "25VA351",
           "courseName": "FSD Workshop-I",
           "faculty": "Ms. SATWIK",
-          "venue": "KC-SF-610",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Workshop"
         },
@@ -3002,10 +2974,10 @@
           "startMin": 530,
           "endMin": 580,
           "time": "08:50-09:40",
-          "courseCode": "25CS301",
-          "courseName": "Object Oriented Programming Paradigm",
-          "faculty": "VR",
-          "venue": "KC-SF-610",
+          "courseCode": "25CS303",
+          "courseName": "Advance Data Structure",
+          "faculty": "Ms. SHALINI",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Lecture"
         },
@@ -3019,7 +2991,7 @@
           "courseCode": "25HU302",
           "courseName": "Technical Communication",
           "faculty": "AT",
-          "venue": "KC-SF-610",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Lecture"
         },
@@ -3033,7 +3005,7 @@
           "courseCode": "25OE3XX",
           "courseName": "Discrete Structure & Theory of Logic",
           "faculty": "NG",
-          "venue": "KC-SF-610",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Lecture"
         },
@@ -3047,7 +3019,7 @@
           "courseCode": "25CS302",
           "courseName": "Operating System",
           "faculty": "YR",
-          "venue": "KC-SF-610",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Lecture"
         },
@@ -3058,10 +3030,10 @@
           "startMin": 740,
           "endMin": 790,
           "time": "12:20-01:10",
-          "courseCode": "25CS303",
-          "courseName": "Advance Data Structure",
-          "faculty": "AS",
-          "venue": "KC-SF-610",
+          "courseCode": "25CS301",
+          "courseName": "Object Oriented Programming Paradigm",
+          "faculty": "VR",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Lecture"
         },
@@ -3075,7 +3047,7 @@
           "courseCode": "25VA351",
           "courseName": "FSD Workshop-I",
           "faculty": "Ms. SATWIK",
-          "venue": "KC-SF-610",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Workshop"
         },
@@ -3088,7 +3060,7 @@
           "time": "02:50-04:30",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "AS",
+          "faculty": "MS. SHALINI/ JKJ",
           "venue": "LAB 9",
           "group": "G1",
           "type": "Practical"
@@ -3102,7 +3074,7 @@
           "time": "02:50-04:30",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "YR",
+          "faculty": "YR/AC",
           "venue": "LAB 10",
           "group": "G2",
           "type": "Practical"
@@ -3114,12 +3086,12 @@
           "startMin": 530,
           "endMin": 580,
           "time": "08:50-09:40",
-          "courseCode": "25VA301",
-          "courseName": "Data Visualization using Python -",
-          "faculty": "VK",
-          "venue": "KC-SF-610",
+          "courseCode": "25VA301 / 25VA302",
+          "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
+          "faculty": "PKS/VK/DR. VIPIN/HOD",
+          "venue": "B1-KC405/B2-KC407/CC-KC 408",
           "group": null,
-          "type": "Lecture"
+          "type": "Elective"
         },
         {
           "day": "Thursday",
@@ -3131,7 +3103,7 @@
           "courseCode": "25CS301",
           "courseName": "Object Oriented Programming Paradigm",
           "faculty": "VR",
-          "venue": "KC-SF-610",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Lecture"
         },
@@ -3145,7 +3117,7 @@
           "courseCode": "VA",
           "courseName": "Verbal Ability",
           "faculty": "AT",
-          "venue": "KC-SF-610",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Skill"
         },
@@ -3158,7 +3130,7 @@
           "time": "11:30-01:10",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "VR",
+          "faculty": "Ms. Manisha/VAS",
           "venue": "LAB 23",
           "group": "G1",
           "type": "Practical"
@@ -3172,8 +3144,8 @@
           "time": "11:30-01:10",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "AS",
-          "venue": "LAB 22",
+          "faculty": "MS. SHALINI/SA",
+          "venue": "LAB 20",
           "group": "G2",
           "type": "Practical"
         },
@@ -3187,7 +3159,7 @@
           "courseCode": "25CS302",
           "courseName": "Operating System",
           "faculty": "YR",
-          "venue": "KC-SF-610",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Lecture"
         },
@@ -3201,7 +3173,7 @@
           "courseCode": "25VA309",
           "courseName": "Employability Skills (logical Reasoning , Quant, Apti etc)",
           "faculty": "AT",
-          "venue": "KC-SF-610",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Skill"
         },
@@ -3214,8 +3186,8 @@
           "time": "08:50-09:40",
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
-          "faculty": "AS",
-          "venue": "KC-SF-610",
+          "faculty": "Ms. SHALINI",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Lecture"
         },
@@ -3229,7 +3201,7 @@
           "courseCode": "25CS302",
           "courseName": "Operating System",
           "faculty": "YR",
-          "venue": "KC-SF-610",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Lecture"
         },
@@ -3243,7 +3215,7 @@
           "courseCode": "25OE3XX",
           "courseName": "Discrete Structure & Theory of Logic",
           "faculty": "NG",
-          "venue": "KC-SF-610",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Lecture"
         },
@@ -3257,7 +3229,7 @@
           "courseCode": "25VA351",
           "courseName": "FSD Workshop-I",
           "faculty": "Ms. SATWIK",
-          "venue": "KC-SF-610",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Workshop"
         },
@@ -3270,8 +3242,8 @@
           "time": "12:20-01:10",
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
-          "faculty": "AS",
-          "venue": "KC-SF-610",
+          "faculty": "Ms. SHALINI",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Lecture"
         },
@@ -3282,12 +3254,12 @@
           "startMin": 840,
           "endMin": 890,
           "time": "02:00-02:50",
-          "courseCode": "25VA301",
-          "courseName": "Data Visualization using Python -",
-          "faculty": "VK",
-          "venue": "KC-SF-610",
+          "courseCode": "25VA301 / 25VA302",
+          "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
+          "faculty": "PKS/VK/DR. VIPIN/HOD",
+          "venue": "B1-KC405/B2-KC407/CC-KC 408",
           "group": null,
-          "type": "Lecture"
+          "type": "Elective"
         },
         {
           "day": "Friday",
@@ -3299,7 +3271,7 @@
           "courseCode": "25OE3XX",
           "courseName": "Discrete Structure & Theory of Logic",
           "faculty": "NG",
-          "venue": "KC-SF-610",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Lecture"
         },
@@ -3312,8 +3284,8 @@
           "time": "03:40-04:30",
           "courseCode": "25VA352",
           "courseName": "Holistic Skill & Innovation III",
-          "faculty": "Ms. Yashi Rastogi/ Mr. Vaibhav Ranjan",
-          "venue": "KC-SF-610",
+          "faculty": "YR/VR",
+          "venue": "KC-FF-407",
           "group": null,
           "type": "Other"
         }
@@ -3331,11 +3303,10 @@
         "section": "26",
         "session": "2026-27, ODD Semester",
         "effectiveFrom": "27.07.2026",
-        "classroom": "AB-FF-106",
+        "classroom": "KC-FF408",
         "programLeader": "Ms. Shaili Gupta",
         "mentors": [
-          "Mr. Vikky",
-          "Ms. Aditi Arora"
+          "Mr. Vikky"
         ]
       },
       "days": [
@@ -3360,12 +3331,12 @@
         {
           "code": "25OE3XX",
           "name": "Discrete Structure & Theory of Logic",
-          "faculty": "Ms. Jyoti Singh(JS)"
+          "faculty": "Ms. Sonal Nagariya(SN)"
         },
         {
           "code": "25CS351",
           "name": "Object Oriented Programming Paradigm Lab",
-          "faculty": "Mr. Aditya Tandon (AT)"
+          "faculty": "Mr. Aditya Tandon (AT)/ MR. RISHABH"
         },
         {
           "code": "25CS301",
@@ -3375,17 +3346,17 @@
         {
           "code": "25CS352",
           "name": "Operating System Lab",
-          "faculty": "Ms. Aditi Arora (AA)"
+          "faculty": "Ms. Tripti Pandey(TP), Ms. Tanvi Shree(TS)"
         },
         {
           "code": "25CS302",
           "name": "Operating System",
-          "faculty": "Ms. Aditi Arora (AA)"
+          "faculty": "Ms. Komal"
         },
         {
           "code": "25CS353",
           "name": "Advanced Data Structure Lab",
-          "faculty": "Ms. Jyoti Singh (JS)"
+          "faculty": "Ms. Sonal Nagariya(SN)/Dr. Seema"
         },
         {
           "code": "25CS303",
@@ -3399,8 +3370,8 @@
         },
         {
           "code": "25VA301",
-          "name": "Data Visualization using Python -",
-          "faculty": ""
+          "name": "Data Visualization using Python",
+          "faculty": "Mr. Prashant Kr. Singh(PKS)/ Mr. Vikky(VK)"
         },
         {
           "code": "25VA309",
@@ -3409,13 +3380,13 @@
         },
         {
           "code": "25VA302",
-          "name": "Fundamentals of Cloud Computing -",
-          "faculty": ""
+          "name": "Fundamentals of Cloud Computing",
+          "faculty": "Dr. Vipin/ Dr. Shruti Gupta"
         },
         {
           "code": "25VA352",
           "name": "Holistic Skill & Innovation III",
-          "faculty": "Mr. Vikky/ Ms. Aditi Arora"
+          "faculty": "Mr. Vikky"
         },
         {
           "code": "25HU302",
@@ -3439,7 +3410,7 @@
           "courseCode": "25CS301",
           "courseName": "Object Oriented Programming Paradigm",
           "faculty": "AT",
-          "venue": "KC 408",
+          "venue": "KC-FF408",
           "group": null,
           "type": "Lecture"
         },
@@ -3452,8 +3423,8 @@
           "time": "10:40-11:30",
           "courseCode": "25OE3XX",
           "courseName": "Discrete Structure & Theory of Logic",
-          "faculty": "JS",
-          "venue": "KC 405",
+          "faculty": "SN",
+          "venue": "KC-FF408",
           "group": null,
           "type": "Lecture"
         },
@@ -3467,7 +3438,7 @@
           "courseCode": "25HU302",
           "courseName": "Technical Communication",
           "faculty": "YJ",
-          "venue": "KC 405",
+          "venue": "KC-FF408",
           "group": null,
           "type": "Lecture"
         },
@@ -3478,12 +3449,12 @@
           "startMin": 740,
           "endMin": 790,
           "time": "12:20-01:10",
-          "courseCode": "25VA302",
-          "courseName": "Fundamentals of Cloud Computing -",
-          "faculty": "HOD/Dr. VIPIN",
-          "venue": "KC 101",
+          "courseCode": "25VA301 / 25VA302",
+          "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
+          "faculty": "PKS/VK/DR. VIPIN/HOD",
+          "venue": "B1-KC405/B2-KC407/CC-KC 408",
           "group": null,
-          "type": "Lecture"
+          "type": "Elective"
         },
         {
           "day": "Monday",
@@ -3494,8 +3465,8 @@
           "time": "02:00-02:50",
           "courseCode": "25CS302",
           "courseName": "Operating System",
-          "faculty": "AA",
-          "venue": "KC xxx",
+          "faculty": "KOMAL",
+          "venue": "KC-FF408",
           "group": null,
           "type": "Lecture"
         },
@@ -3509,7 +3480,7 @@
           "courseCode": "25VA309",
           "courseName": "Employability Skills (logical Reasoning , Quant, Apti etc)",
           "faculty": "YJ",
-          "venue": "KC 401",
+          "venue": "KC-FF408",
           "group": null,
           "type": "Skill"
         },
@@ -3522,8 +3493,8 @@
           "time": "08:50-09:40",
           "courseCode": "25OE3XX",
           "courseName": "Discrete Structure & Theory of Logic",
-          "faculty": "JS",
-          "venue": "KC 402",
+          "faculty": "SN",
+          "venue": "KC-FF408",
           "group": null,
           "type": "Lecture"
         },
@@ -3537,7 +3508,7 @@
           "courseCode": "25HU302",
           "courseName": "Technical Communication",
           "faculty": "YJ",
-          "venue": "KC 402",
+          "venue": "KC-FF408",
           "group": null,
           "type": "Lecture"
         },
@@ -3550,8 +3521,8 @@
           "time": "10:40-11:30",
           "courseCode": "25CS302",
           "courseName": "Operating System",
-          "faculty": "AA",
-          "venue": "KC 610",
+          "faculty": "KOMAL",
+          "venue": "KC-FF408",
           "group": null,
           "type": "Lecture"
         },
@@ -3565,7 +3536,7 @@
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
           "faculty": "SG",
-          "venue": "KC 610",
+          "venue": "KC-FF408",
           "group": null,
           "type": "Lecture"
         },
@@ -3578,7 +3549,7 @@
           "time": "12:20-01:10",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "AA",
+          "faculty": "TS/TP",
           "venue": "LAB 9",
           "group": "G1",
           "type": "Practical"
@@ -3592,7 +3563,7 @@
           "time": "12:20-01:10",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "AT",
+          "faculty": "Mr. Rishabh/Mr. Sunil",
           "venue": "LAB 10",
           "group": "G2",
           "type": "Practical"
@@ -3606,7 +3577,7 @@
           "time": "02:00-02:50",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "AA",
+          "faculty": "TS/TP",
           "venue": "LAB 9",
           "group": "G1",
           "type": "Practical"
@@ -3620,7 +3591,7 @@
           "time": "02:00-02:50",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "AT",
+          "faculty": "Mr. Rishabh/Mr.Sunil",
           "venue": "LAB 10",
           "group": "G2",
           "type": "Practical"
@@ -3632,12 +3603,12 @@
           "startMin": 890,
           "endMin": 940,
           "time": "02:50-03:40",
-          "courseCode": "25VA302",
-          "courseName": "Fundamentals of Cloud Computing -",
-          "faculty": "HOD/Dr.VIPIN",
-          "venue": "KC 405",
+          "courseCode": "25VA301 / 25VA302",
+          "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
+          "faculty": "PKS/VK/DR. VIPIN/HOD",
+          "venue": "B1-KC405/B2-KC407/CC-KC 408",
           "group": null,
-          "type": "Lecture"
+          "type": "Elective"
         },
         {
           "day": "Tuesday",
@@ -3648,8 +3619,8 @@
           "time": "03:40-04:30",
           "courseCode": "25VA351",
           "courseName": "FSD Workshop-I",
-          "faculty": "Ms. BEENA",
-          "venue": "KC 405",
+          "faculty": "Mr. Rishabh",
+          "venue": "KC-FF408",
           "group": null,
           "type": "Workshop"
         },
@@ -3663,7 +3634,7 @@
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
           "faculty": "SG",
-          "venue": "KC 408",
+          "venue": "KC-FF408",
           "group": null,
           "type": "Lecture"
         },
@@ -3676,8 +3647,8 @@
           "time": "09:40-10:30",
           "courseCode": "25VA351",
           "courseName": "FSD Workshop-I",
-          "faculty": "Ms. BEENA",
-          "venue": "KC 408",
+          "faculty": "Mr. Rishabh",
+          "venue": "KC-FF408",
           "group": null,
           "type": "Workshop"
         },
@@ -3691,7 +3662,7 @@
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
           "faculty": "SG",
-          "venue": "KC 405",
+          "venue": "KC-FF408",
           "group": null,
           "type": "Lecture"
         },
@@ -3704,8 +3675,8 @@
           "time": "11:30-12:20",
           "courseCode": "25OE3XX",
           "courseName": "Discrete Structure & Theory of Logic",
-          "faculty": "JS",
-          "venue": "KC 405",
+          "faculty": "SN",
+          "venue": "KC-FF408",
           "group": null,
           "type": "Lecture"
         },
@@ -3718,7 +3689,7 @@
           "time": "12:20-01:10",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "AT",
+          "faculty": "AT/Mr. Rishabh",
           "venue": "LAB 10",
           "group": "G1",
           "type": "Practical"
@@ -3732,7 +3703,7 @@
           "time": "12:20-01:10",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "JS/ Ms. Manisha",
+          "faculty": "SN/Dr. SEEMA",
           "venue": "LAB 9",
           "group": "G2",
           "type": "Practical"
@@ -3746,7 +3717,7 @@
           "time": "02:00-02:50",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "AT",
+          "faculty": "AT/Mr. Rishabh",
           "venue": "LAB 10",
           "group": "G1",
           "type": "Practical"
@@ -3760,7 +3731,7 @@
           "time": "02:00-02:50",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "JS/Ms. Manisha",
+          "faculty": "SN/Dr. SEEMA",
           "venue": "LAB 9",
           "group": "G2",
           "type": "Practical"
@@ -3772,12 +3743,12 @@
           "startMin": 890,
           "endMin": 940,
           "time": "02:50-03:40",
-          "courseCode": "25VA351",
-          "courseName": "FSD Workshop-I",
-          "faculty": "Ms. BEENA",
-          "venue": "KC 610",
+          "courseCode": "25OE3XX",
+          "courseName": "Discrete Structure & Theory of Logic",
+          "faculty": "SN",
+          "venue": "KC-FF408",
           "group": null,
-          "type": "Workshop"
+          "type": "Lecture"
         },
         {
           "day": "Wednesday",
@@ -3788,8 +3759,8 @@
           "time": "03:40-04:30",
           "courseCode": "25CS302",
           "courseName": "Operating System",
-          "faculty": "AA",
-          "venue": "KC 610",
+          "faculty": "KOMAL",
+          "venue": "KC-FF408",
           "group": null,
           "type": "Lecture"
         },
@@ -3800,12 +3771,12 @@
           "startMin": 530,
           "endMin": 580,
           "time": "08:50-09:40",
-          "courseCode": "25VA302",
-          "courseName": "Fundamentals of Cloud Computing -",
-          "faculty": "HOD/Dr.VIPIN",
-          "venue": "KC 407",
+          "courseCode": "25VA301 / 25VA302",
+          "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
+          "faculty": "PKS/VK/DR. VIPIN/HOD",
+          "venue": "B1-KC405/B2-KC407/CC-KC 408",
           "group": null,
-          "type": "Lecture"
+          "type": "Elective"
         },
         {
           "day": "Thursday",
@@ -3817,7 +3788,7 @@
           "courseCode": "VA",
           "courseName": "Verbal Ability",
           "faculty": "AT",
-          "venue": "KC 407",
+          "venue": "KC-FF408",
           "group": null,
           "type": "Skill"
         },
@@ -3828,12 +3799,12 @@
           "startMin": 640,
           "endMin": 690,
           "time": "10:40-11:30",
-          "courseCode": "25VA351",
-          "courseName": "FSD Workshop-I",
-          "faculty": "Ms. BEENA KC XXX",
-          "venue": "AB-FF-106",
+          "courseCode": "25CS302",
+          "courseName": "Operating System",
+          "faculty": "KOMAL",
+          "venue": "KC-FF408",
           "group": null,
-          "type": "Workshop"
+          "type": "Lecture"
         },
         {
           "day": "Thursday",
@@ -3845,7 +3816,7 @@
           "courseCode": "25CS301",
           "courseName": "Object Oriented Programming Paradigm",
           "faculty": "AT",
-          "venue": "KC 404",
+          "venue": "KC-FF408",
           "group": null,
           "type": "Lecture"
         },
@@ -3858,8 +3829,8 @@
           "time": "12:20-01:10",
           "courseCode": "25OE3XX",
           "courseName": "Discrete Structure & Theory of Logic",
-          "faculty": "JS",
-          "venue": "KC 404",
+          "faculty": "SN",
+          "venue": "KC-FF408",
           "group": null,
           "type": "Lecture"
         },
@@ -3873,7 +3844,7 @@
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
           "faculty": "SG",
-          "venue": "KC 402",
+          "venue": "KC-FF408",
           "group": null,
           "type": "Lecture"
         },
@@ -3887,7 +3858,7 @@
           "courseCode": "25CS301",
           "courseName": "Object Oriented Programming Paradigm",
           "faculty": "AT",
-          "venue": "KC 402",
+          "venue": "KC-FF408",
           "group": null,
           "type": "Lecture"
         },
@@ -3898,12 +3869,12 @@
           "startMin": 940,
           "endMin": 990,
           "time": "03:40-04:30",
-          "courseCode": "25VA352",
-          "courseName": "Holistic Skill & Innovation III",
-          "faculty": "Mr. Vikky/ Ms. Aditi Arora",
-          "venue": "KC XXX",
+          "courseCode": "25VA351",
+          "courseName": "FSD Workshop-I",
+          "faculty": "Mr. Rishabh",
+          "venue": "KC-FF408",
           "group": null,
-          "type": "Other"
+          "type": "Workshop"
         },
         {
           "day": "Friday",
@@ -3915,7 +3886,7 @@
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
           "faculty": "SG",
-          "venue": "KC 401",
+          "venue": "KC-FF408",
           "group": null,
           "type": "Lecture"
         },
@@ -3929,7 +3900,7 @@
           "courseCode": "25HU302",
           "courseName": "Technical Communication",
           "faculty": "YJ",
-          "venue": "KC 401",
+          "venue": "KC-FF408",
           "group": null,
           "type": "Lecture"
         },
@@ -3940,12 +3911,12 @@
           "startMin": 640,
           "endMin": 690,
           "time": "10:40-11:30",
-          "courseCode": "25OE3XX",
-          "courseName": "Discrete Structure & Theory of Logic",
-          "faculty": "JS",
-          "venue": "KC 408",
+          "courseCode": "25VA352",
+          "courseName": "Holistic Skill & Innovation III",
+          "faculty": "VK",
+          "venue": "KC-FF408",
           "group": null,
-          "type": "Lecture"
+          "type": "Other"
         },
         {
           "day": "Friday",
@@ -3954,12 +3925,12 @@
           "startMin": 690,
           "endMin": 740,
           "time": "11:30-12:20",
-          "courseCode": "25CS302",
-          "courseName": "Operating System",
-          "faculty": "AA",
-          "venue": "KC 408",
+          "courseCode": "25VA351",
+          "courseName": "FSD Workshop-I",
+          "faculty": "Mr. Rishabh",
+          "venue": "KC-FF408",
           "group": null,
-          "type": "Lecture"
+          "type": "Workshop"
         },
         {
           "day": "Friday",
@@ -3970,7 +3941,7 @@
           "time": "12:20-01:10",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "JS/Ms. Manisha",
+          "faculty": "Dr. SEEMA/SA",
           "venue": "LAB 10",
           "group": "G1",
           "type": "Practical"
@@ -3984,7 +3955,7 @@
           "time": "12:20-01:10",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "AA",
+          "faculty": "TP/TS",
           "venue": "LAB 9",
           "group": "G2",
           "type": "Practical"
@@ -3996,12 +3967,12 @@
           "startMin": 840,
           "endMin": 890,
           "time": "02:00-02:50",
-          "courseCode": "25VA302",
-          "courseName": "Fundamentals of Cloud Computing -",
-          "faculty": "HOD/Dr. VIPIN",
-          "venue": "KC 402",
+          "courseCode": "25VA301 / 25VA302",
+          "courseName": "Data Visualization using Python / Fundamentals of Cloud Computing",
+          "faculty": "PKS/VK/DR. VIPIN/HOD",
+          "venue": "B1-KC405/B2-KC407/CC-KC 408",
           "group": null,
-          "type": "Lecture"
+          "type": "Elective"
         },
         {
           "day": "Friday",
@@ -4013,7 +3984,7 @@
           "courseCode": "25CS303",
           "courseName": "Advance Data Structure",
           "faculty": "SG",
-          "venue": "KC 402",
+          "venue": "KC-FF408",
           "group": null,
           "type": "Lecture"
         },
@@ -4026,7 +3997,7 @@
           "time": "03:40-04:30",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "JS/Ms. Manisha",
+          "faculty": "Dr. SEEMA/SA",
           "venue": "LAB 10",
           "group": "G1",
           "type": "Practical"
@@ -4040,7 +4011,7 @@
           "time": "03:40-04:30",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "AA",
+          "faculty": "TP/TS",
           "venue": "LAB 9",
           "group": "G2",
           "type": "Practical"
