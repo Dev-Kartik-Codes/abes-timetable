@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T07:51:59.204Z",
-  "sourceFile": "3rd sem TT wef 15th dec.xlsx",
+  "generatedAt": "2026-12-20T11:16:06.385Z",
+  "sourceFile": "CSE 3rd sem TT wef 8dec.xlsx",
   "meta": {
     "college": "ABES Engineering College, Ghaziabad",
     "course": "B.Tech",
@@ -344,7 +344,7 @@
           "time": "02:50-04:30",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "Dr. SEEMA/Ms. Shalini",
+          "faculty": "Dr. SEEMA",
           "venue": "LAB 9",
           "group": "G2",
           "type": "Practical"
@@ -386,7 +386,7 @@
           "time": "10:40-12:20",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "Dr. SEEMA/ Ms. Shalini",
+          "faculty": "Dr. SEEMA",
           "venue": "LAB 10",
           "group": "G1",
           "type": "Practical"
@@ -400,7 +400,7 @@
           "time": "10:40-12:20",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "AR/Mr. Sunil",
+          "faculty": "AR",
           "venue": "LAB 9",
           "group": "G2",
           "type": "Practical"
@@ -792,7 +792,7 @@
           "time": "10:40-12:20",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "MS. SHALINI/YR",
+          "faculty": "MS. SHALINI",
           "venue": "LAB 20",
           "group": "G1",
           "type": "Practical"
@@ -806,7 +806,7 @@
           "time": "10:40-12:20",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "NP /Ms. Manisha",
+          "faculty": "NP",
           "venue": "LAB 23",
           "group": "G2",
           "type": "Practical"
@@ -946,7 +946,7 @@
           "time": "02:50-04:30",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "NP/Ms. Manisha",
+          "faculty": "NP",
           "venue": "LAB 23",
           "group": "G1",
           "type": "Practical"
@@ -960,7 +960,7 @@
           "time": "02:50-04:30",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "Mr. Sunil/VS",
+          "faculty": "Mr. Sunil",
           "venue": "LAB 20",
           "group": "G2",
           "type": "Practical"
@@ -1086,7 +1086,7 @@
           "time": "08:50-10:30",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "Mr. Sunil/VS",
+          "faculty": "Mr. Sunil",
           "venue": "LAB 9",
           "group": "G1",
           "type": "Practical"
@@ -1450,7 +1450,7 @@
           "time": "12:20-01:10",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "VR/VS",
+          "faculty": "VR",
           "venue": "LAB 23",
           "group": "G1",
           "type": "Practical"
@@ -1464,7 +1464,7 @@
           "time": "12:20-01:10",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "SN/RJ",
+          "faculty": "SN",
           "venue": "LAB 20",
           "group": "G2",
           "type": "Practical"
@@ -1478,7 +1478,7 @@
           "time": "02:00-02:50",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "VR/VS",
+          "faculty": "VR",
           "venue": "LAB 23",
           "group": "G1",
           "type": "Practical"
@@ -1492,7 +1492,7 @@
           "time": "02:00-02:50",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "SN/RJ",
+          "faculty": "SN",
           "venue": "LAB 20",
           "group": "G2",
           "type": "Practical"
@@ -1590,7 +1590,7 @@
           "time": "12:20-01:10",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "SN/RJ",
+          "faculty": "SN",
           "venue": "LAB 20",
           "group": "G1",
           "type": "Practical"
@@ -1604,7 +1604,7 @@
           "time": "12:20-01:10",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "Ms. Manisha/JKJ",
+          "faculty": "Ms. Manisha",
           "venue": "LAB 23",
           "group": "G2",
           "type": "Practical"
@@ -1618,7 +1618,7 @@
           "time": "02:00-02:50",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "SN/RJ",
+          "faculty": "SN",
           "venue": "LAB 20",
           "group": "G1",
           "type": "Practical"
@@ -1632,7 +1632,7 @@
           "time": "02:00-02:50",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "Ms. Manisha/JKJ",
+          "faculty": "Ms. Manisha",
           "venue": "LAB 23",
           "group": "G2",
           "type": "Practical"
@@ -1926,7 +1926,7 @@
           "time": "12:20-01:10",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "VR/Ms. ISHIKA",
+          "faculty": "VR",
           "venue": "LAB 23",
           "group": "G2",
           "type": "Practical"
@@ -1954,7 +1954,7 @@
           "time": "02:00-02:50",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "VR/Ms. ISHIKA",
+          "faculty": "VR",
           "venue": "LAB 23",
           "group": "G2",
           "type": "Practical"
@@ -2108,7 +2108,7 @@
           "time": "08:50-10:30",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "NP/AC",
+          "faculty": "NP",
           "venue": "LAB 9",
           "group": "G1",
           "type": "Practical"
@@ -2332,7 +2332,7 @@
           "time": "08:50-10:30",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "Ms. KOMAL/AG",
+          "faculty": "Ms. KOMAL",
           "venue": "LAB 10",
           "group": "G1",
           "type": "Practical"
@@ -2346,7 +2346,7 @@
           "time": "08:50-10:30",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "NP/AC",
+          "faculty": "NP",
           "venue": "LAB 9",
           "group": "G2",
           "type": "Practical"
@@ -2584,7 +2584,7 @@
           "time": "10:40-12:20",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "Ms. KOMAL/AG",
+          "faculty": "Ms. KOMAL",
           "venue": "LAB 10",
           "group": "G2",
           "type": "Practical"
@@ -2906,7 +2906,7 @@
           "time": "10:40-12:20",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "Ms. MANISHA/VAS",
+          "faculty": "Ms. MANISHA",
           "venue": "LAB 9",
           "group": "G2",
           "type": "Practical"
@@ -3074,7 +3074,7 @@
           "time": "02:50-04:30",
           "courseCode": "25CS352",
           "courseName": "Operating System Lab",
-          "faculty": "YR/AC",
+          "faculty": "YR",
           "venue": "LAB 10",
           "group": "G2",
           "type": "Practical"
@@ -3130,7 +3130,7 @@
           "time": "11:30-01:10",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "Ms. Manisha/VAS",
+          "faculty": "Ms. Manisha",
           "venue": "LAB 23",
           "group": "G1",
           "type": "Practical"
@@ -3144,7 +3144,7 @@
           "time": "11:30-01:10",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "MS. SHALINI/SA",
+          "faculty": "MS. SHALINI",
           "venue": "LAB 20",
           "group": "G2",
           "type": "Practical"
@@ -3563,7 +3563,7 @@
           "time": "12:20-01:10",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "Mr. Rishabh/Mr. Sunil",
+          "faculty": "Mr. Rishabh",
           "venue": "LAB 10",
           "group": "G2",
           "type": "Practical"
@@ -3591,7 +3591,7 @@
           "time": "02:00-02:50",
           "courseCode": "25CS351",
           "courseName": "Object Oriented Programming Paradigm Lab",
-          "faculty": "Mr. Rishabh/Mr.Sunil",
+          "faculty": "Mr. Rishabh",
           "venue": "LAB 10",
           "group": "G2",
           "type": "Practical"
@@ -3941,7 +3941,7 @@
           "time": "12:20-01:10",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "Dr. SEEMA/SA",
+          "faculty": "Dr. SEEMA",
           "venue": "LAB 10",
           "group": "G1",
           "type": "Practical"
@@ -3997,7 +3997,7 @@
           "time": "03:40-04:30",
           "courseCode": "25CS353",
           "courseName": "Advanced Data Structure Lab",
-          "faculty": "Dr. SEEMA/SA",
+          "faculty": "Dr. SEEMA",
           "venue": "LAB 10",
           "group": "G1",
           "type": "Practical"
