@@ -433,7 +433,7 @@ progress.progress-ring.is-short { --fill-color: var(--status-short); }
 }
 
 .ring-value {
-    font-size: 1.55rem;
+    font-size: 1.38rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.025em;

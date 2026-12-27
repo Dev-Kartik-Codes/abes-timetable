@@ -1,4 +1,4 @@
-const CACHE_NAME = 'abes-timetable-v3';
+const CACHE_NAME = 'abes-timetable-v4';
 
 const APP_SHELL = [
     './',

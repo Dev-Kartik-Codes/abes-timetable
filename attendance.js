@@ -99,8 +99,8 @@ const els = {
     metricFraction: document.getElementById('metric-fraction'),
     metricAbsent: document.getElementById('metric-absent'),
     metricAverage: document.getElementById('metric-average'),
-    metricPortalBox: document.getElementById('metric-portal-box'),
-    metricPortal: document.getElementById('metric-portal'),
+    metricExemptionBox: document.getElementById('metric-exemption-box'),
+    metricExemption: document.getElementById('metric-exemption'),
 
     semesterSelect: document.getElementById('semester-select'),
     targetSelect: document.getElementById('target-select'),
@@ -345,28 +345,35 @@ function renderSemesterSelect() {
 function renderSummary(semester, targetPercent) {
     const summary = computeSemesterSummary(semester.subjects, semester.portalPercent);
     const overallStats = calculateAttendanceStats(summary.totalPresent, summary.totalLectures, targetPercent);
-    const pctRounded = Number(overallStats.percent.toFixed(1));
-    const pctDisplay = formatPercent(overallStats.percent, 2);
+    const mainPct = summary.portalPercent !== null ? summary.portalPercent : summary.averagePercent;
+    const mainPctRounded = Number(mainPct.toFixed(2));
+    const mainPctDisplay = formatPercent(mainPct, 2);
+    const actualDisplay = formatPercent(summary.weightedPercent, 1);
+    const mainStatus = summary.totalLectures === 0
+        ? 'neutral'
+        : mainPct >= targetPercent + 1e-6
+            ? 'safe'
+            : Math.abs(mainPct - targetPercent) <= 1e-6
+                ? 'watch'
+                : 'short';
 
-    els.overallRing.value = pctRounded;
-    els.overallRing.setAttribute('aria-valuetext', `${pctDisplay} (${summary.totalPresent} of ${summary.totalLectures} lectures)`);
-    els.overallRing.className = `progress-ring is-${overallStats.status}`;
-    els.overallPercentText.textContent = formatPercent(overallStats.percent, 1);
+    els.overallRing.value = mainPctRounded;
+    els.overallRing.setAttribute('aria-valuetext', `${mainPctDisplay} (${summary.totalPresent} of ${summary.totalLectures} lectures, actual ${actualDisplay})`);
+    els.overallRing.className = `progress-ring is-${mainStatus}`;
+    els.overallPercentText.textContent = mainPctDisplay;
 
-    els.overallStatusPill.textContent = STATUS_LABELS[overallStats.status] || 'On track';
-    els.overallStatusPill.className = `att-status-pill is-${overallStats.status}`;
+    els.overallStatusPill.textContent = STATUS_LABELS[mainStatus] || 'On track';
+    els.overallStatusPill.className = `att-status-pill is-${mainStatus}`;
     els.overallAdvice.textContent = formatStatusAdvice(overallStats);
 
     els.metricFraction.textContent = `${summary.totalPresent} / ${summary.totalLectures}`;
     els.metricAbsent.textContent = String(summary.totalAbsent);
-    els.metricAverage.textContent = formatPercent(summary.averagePercent, 2);
+    els.metricAverage.textContent = actualDisplay;
 
-    if (summary.portalPercent !== null) {
-        els.metricPortal.textContent = formatPercent(summary.portalPercent, 2);
-        els.metricPortalBox.hidden = false;
-    } else {
-        els.metricPortalBox.hidden = true;
-    }
+    const estExemption = summary.totalLectures > 0
+        ? Math.max(0, Math.round((mainPct / 100) * summary.totalLectures - summary.totalPresent))
+        : 0;
+    els.metricExemption.textContent = estExemption > 0 ? `~${estExemption}` : '0';
 
     const syncedText = formatSyncTimestamp(semester.syncedAt);
     if (syncedText) {
