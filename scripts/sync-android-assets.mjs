@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildWebViewExtractorScript } from '../lib/erp-dom-extractor.js';
+import { buildPostLoginNavScript, buildWebViewExtractorScript } from '../lib/erp-dom-extractor.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -42,5 +42,9 @@ fs.mkdirSync(assetsRoot, { recursive: true });
 const extractorPath = path.join(assetsRoot, 'erp-extractor.js');
 fs.writeFileSync(extractorPath, `${buildWebViewExtractorScript()}\n`, 'utf8');
 
+const autoNavPath = path.join(assetsRoot, 'erp-auto-nav.js');
+fs.writeFileSync(autoNavPath, `${buildPostLoginNavScript()}\n`, 'utf8');
+
 console.log(`Synced ${WEB_FILES.length} web assets to ${path.relative(rootDir, webDest)}`);
 console.log(`Generated ${path.relative(rootDir, extractorPath)}`);
+console.log(`Generated ${path.relative(rootDir, autoNavPath)}`);

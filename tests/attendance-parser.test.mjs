@@ -193,6 +193,17 @@ test('encodeImportHash and decodeImportHash round-trip cleanly and reject garbag
 
     assert.equal(decodeImportHash('#import=!!!invalid!!!'), null);
     assert.equal(decodeImportHash('#other=123'), null);
+
+    // #autosync= marks single-semester ERP payload for autoSave merge
+    const autoHash = encodeImportHash({
+        schemaVersion: 1,
+        semester: 'Sem III',
+        portalPercent: 80,
+        subjects: sample.semesters[0].subjects
+    }).replace(/^#import=/, '#autosync=');
+    const autoDecoded = decodeImportHash(autoHash);
+    assert.equal(autoDecoded.kind, 'summary');
+    assert.equal(autoDecoded.autoSave, true);
 });
 
 test('buildBookmarkletHref generates a read-only javascript URL pointing to viewer', () => {

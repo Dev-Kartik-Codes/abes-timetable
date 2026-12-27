@@ -5,6 +5,8 @@ import android.content.Intent
 import android.net.Uri
 import android.net.http.SslError
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.util.Base64
 import android.view.View
 import android.webkit.CookieManager
@@ -18,6 +20,7 @@ import android.widget.Button
 import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.ProgressBar
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
@@ -34,11 +37,15 @@ import java.nio.charset.StandardCharsets
  * 2) Visible official ABES ERP WebView where the student completes login, OTP, and any
  *    reCAPTCHA directly themselves.
  *
+ * Once the student finishes signing in (no password/OTP/reCAPTCHA screen present),
+ * the app automatically navigates from the authenticated dashboard to
+ * "My Attendance" -> "View Attendance", waits for the XHR table to populate,
+ * imports it into the local dashboard, and switches straight to the Attendance tab.
+ *
  * Security invariants:
  * - Zero @JavascriptInterface exposed to remote pages.
  * - Zero credential/OTP/cookie collection or automated login submission.
  * - Strict HTTPS host allowlist and SSL error rejection.
- * - Read-only DOM table capture runs ONLY when the student explicitly taps "Import Attendance".
  */
 class MainActivity : AppCompatActivity() {
 
@@ -48,6 +55,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var erpWebView: WebView
     private lateinit var erpToolbar: LinearLayout
     private lateinit var erpBottomBar: LinearLayout
+    private lateinit var autoSyncBanner: LinearLayout
+    private lateinit var autoSyncText: TextView
     private lateinit var erpProgress: ProgressBar
     private lateinit var importAttendanceBtn: Button
     private lateinit var navTimetable: Button
@@ -55,9 +64,20 @@ class MainActivity : AppCompatActivity() {
     private lateinit var navErp: Button
 
     private lateinit var assetLoader: WebViewAssetLoader
+    private val mainHandler = Handler(Looper.getMainLooper())
+
     private var activeTab: AppTab = AppTab.TIMETABLE
     private var erpLoadedOnce = false
     private var extractorScript: String = ""
+    private var autoNavScript: String = ""
+
+    // Post-login auto-sync state (resets on Clear Session or explicit Reload)
+    private var autoSyncDoneForSession = false
+    private var autoSyncPausedByUser = false
+    private var autoNavAttempts = 0
+    private var autoPollAttempts = 0
+    private var autoUnknownAttempts = 0
+    private var autoSyncRunnable: Runnable? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -74,13 +94,16 @@ class MainActivity : AppCompatActivity() {
         erpWebView = findViewById(R.id.erp_webview)
         erpToolbar = findViewById(R.id.erp_toolbar)
         erpBottomBar = findViewById(R.id.erp_bottom_bar)
+        autoSyncBanner = findViewById(R.id.auto_sync_banner)
+        autoSyncText = findViewById(R.id.auto_sync_text)
         erpProgress = findViewById(R.id.erp_progress)
         importAttendanceBtn = findViewById(R.id.btn_import_attendance)
         navTimetable = findViewById(R.id.nav_timetable)
         navAttendance = findViewById(R.id.nav_attendance)
         navErp = findViewById(R.id.nav_erp)
 
-        extractorScript = loadExtractorScript()
+        extractorScript = loadAssetText("erp-extractor.js")
+        autoNavScript = loadAssetText("erp-auto-nav.js")
 
         assetLoader = WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
@@ -95,9 +118,9 @@ class MainActivity : AppCompatActivity() {
         switchTab(AppTab.TIMETABLE)
     }
 
-    private fun loadExtractorScript(): String {
+    private fun loadAssetText(assetName: String): String {
         return try {
-            assets.open("erp-extractor.js").bufferedReader(StandardCharsets.UTF_8).use { it.readText() }
+            assets.open(assetName).bufferedReader(StandardCharsets.UTF_8).use { it.readText() }
         } catch (_: Exception) {
             ""
         }
@@ -137,6 +160,7 @@ class MainActivity : AppCompatActivity() {
 
                 // Tapping "Open ABES ERP" inside attendance.html jumps right to the in-app ERP tab
                 if (uri.scheme == "https" && host in ERP_PORTAL_HOSTS) {
+                    autoSyncPausedByUser = false
                     switchTab(AppTab.ERP)
                     return true
                 }
@@ -174,6 +198,10 @@ class MainActivity : AppCompatActivity() {
 
             override fun onPageFinished(view: WebView, url: String?) {
                 erpProgress.visibility = View.GONE
+                val host = Uri.parse(url ?: "").host?.lowercase() ?: ""
+                if (activeTab == AppTab.ERP && host in ERP_PORTAL_HOSTS) {
+                    scheduleAutoSyncCheck(delayMs = 500L)
+                }
             }
 
             override fun shouldOverrideUrlLoading(
@@ -211,6 +239,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun wireControls() {
         navTimetable.setOnClickListener {
+            cancelAutoSync(hideBanner = true)
             switchTab(AppTab.TIMETABLE)
             if (localWebView.url?.contains("attendance.html") == true) {
                 localWebView.loadUrl(LOCAL_TIMETABLE_URL)
@@ -218,6 +247,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         navAttendance.setOnClickListener {
+            cancelAutoSync(hideBanner = true)
             switchTab(AppTab.ATTENDANCE)
             if (localWebView.url?.contains("attendance.html") != true) {
                 localWebView.loadUrl(LOCAL_ATTENDANCE_URL)
@@ -229,14 +259,22 @@ class MainActivity : AppCompatActivity() {
         }
 
         findViewById<ImageButton>(R.id.btn_erp_back).setOnClickListener {
+            cancelAutoSync(hideBanner = true)
             if (erpWebView.canGoBack()) erpWebView.goBack()
         }
 
         findViewById<ImageButton>(R.id.btn_erp_reload).setOnClickListener {
+            resetAutoSyncCounters()
+            autoSyncDoneForSession = false
+            autoSyncPausedByUser = false
             erpWebView.reload()
         }
 
         findViewById<ImageButton>(R.id.btn_erp_clear_session).setOnClickListener {
+            cancelAutoSync(hideBanner = true)
+            resetAutoSyncCounters()
+            autoSyncDoneForSession = false
+            autoSyncPausedByUser = false
             CookieManager.getInstance().removeAllCookies(null)
             CookieManager.getInstance().flush()
             erpWebView.clearHistory()
@@ -244,8 +282,13 @@ class MainActivity : AppCompatActivity() {
             Toast.makeText(this, getString(R.string.session_cleared), Toast.LENGTH_SHORT).show()
         }
 
+        findViewById<Button>(R.id.btn_cancel_auto_sync).setOnClickListener {
+            autoSyncPausedByUser = true
+            cancelAutoSync(hideBanner = true)
+        }
+
         importAttendanceBtn.setOnClickListener {
-            captureVisibleAttendance()
+            captureVisibleAttendance(autoSave = false)
         }
     }
 
@@ -257,6 +300,9 @@ class MainActivity : AppCompatActivity() {
         erpWebView.visibility = if (showErp) View.VISIBLE else View.GONE
         erpToolbar.visibility = if (showErp) View.VISIBLE else View.GONE
         erpBottomBar.visibility = if (showErp) View.VISIBLE else View.GONE
+        if (!showErp) {
+            autoSyncBanner.visibility = View.GONE
+        }
 
         navTimetable.isSelected = tab == AppTab.TIMETABLE
         navAttendance.isSelected = tab == AppTab.ATTENDANCE
@@ -264,14 +310,108 @@ class MainActivity : AppCompatActivity() {
 
         if (showErp && !erpLoadedOnce) {
             erpLoadedOnce = true
+            resetAutoSyncCounters()
             erpWebView.loadUrl(ERP_HOME_URL)
         }
     }
 
-    private fun captureVisibleAttendance() {
+    private fun resetAutoSyncCounters() {
+        autoNavAttempts = 0
+        autoPollAttempts = 0
+        autoUnknownAttempts = 0
+    }
+
+    private fun cancelAutoSync(hideBanner: Boolean) {
+        autoSyncRunnable?.let { mainHandler.removeCallbacks(it) }
+        autoSyncRunnable = null
+        if (hideBanner) {
+            autoSyncBanner.visibility = View.GONE
+        }
+    }
+
+    private fun scheduleAutoSyncCheck(delayMs: Long) {
+        if (autoSyncDoneForSession || autoSyncPausedByUser || activeTab != AppTab.ERP) return
+        if (autoNavScript.isBlank() || extractorScript.isBlank()) return
+
+        cancelAutoSync(hideBanner = false)
+        val runnable = Runnable { runAutoSyncStep() }
+        autoSyncRunnable = runnable
+        mainHandler.postDelayed(runnable, delayMs)
+    }
+
+    private fun runAutoSyncStep() {
+        if (autoSyncDoneForSession || autoSyncPausedByUser || activeTab != AppTab.ERP) return
+        val currentHost = Uri.parse(erpWebView.url ?: "").host?.lowercase() ?: ""
+        if (currentHost !in ERP_PORTAL_HOSTS) return
+
+        erpWebView.evaluateJavascript(autoNavScript) { raw ->
+            if (autoSyncDoneForSession || autoSyncPausedByUser || activeTab != AppTab.ERP) return@evaluateJavascript
+            handleAutoNavResult(raw)
+        }
+    }
+
+    private fun handleAutoNavResult(raw: String?) {
+        val state = try {
+            val unwrapped = JSONTokener(raw ?: "").nextValue() as? String ?: return
+            JSONObject(unwrapped).optString("state", "unknown")
+        } catch (_: Exception) {
+            "unknown"
+        }
+
+        when (state) {
+            "login" -> {
+                // Quietly wait for the student to finish login, OTP, and any reCAPTCHA
+                resetAutoSyncCounters()
+                autoSyncBanner.visibility = View.GONE
+            }
+
+            "ready" -> {
+                autoSyncText.text = getString(R.string.auto_sync_waiting)
+                autoSyncBanner.visibility = View.VISIBLE
+                captureVisibleAttendance(autoSave = true)
+            }
+
+            "navigated" -> {
+                autoNavAttempts += 1
+                if (autoNavAttempts > MAX_AUTO_NAV_ATTEMPTS) {
+                    autoSyncBanner.visibility = View.GONE
+                    Toast.makeText(this, getString(R.string.auto_sync_timeout), Toast.LENGTH_LONG).show()
+                    return
+                }
+                autoSyncText.text = getString(R.string.auto_sync_opening)
+                autoSyncBanner.visibility = View.VISIBLE
+                scheduleAutoSyncCheck(delayMs = 950L)
+            }
+
+            "waiting" -> {
+                autoPollAttempts += 1
+                if (autoPollAttempts > MAX_AUTO_POLL_ATTEMPTS) {
+                    autoSyncBanner.visibility = View.GONE
+                    Toast.makeText(this, getString(R.string.auto_sync_timeout), Toast.LENGTH_LONG).show()
+                    return
+                }
+                autoSyncText.text = getString(R.string.auto_sync_waiting)
+                autoSyncBanner.visibility = View.VISIBLE
+                scheduleAutoSyncCheck(delayMs = 700L)
+            }
+
+            else -> {
+                autoUnknownAttempts += 1
+                if (autoUnknownAttempts <= MAX_AUTO_UNKNOWN_ATTEMPTS) {
+                    scheduleAutoSyncCheck(delayMs = 800L)
+                } else {
+                    autoSyncBanner.visibility = View.GONE
+                }
+            }
+        }
+    }
+
+    private fun captureVisibleAttendance(autoSave: Boolean) {
         val currentHost = Uri.parse(erpWebView.url ?: "").host?.lowercase() ?: ""
         if (currentHost !in ERP_PORTAL_HOSTS) {
-            Toast.makeText(this, getString(R.string.open_erp_first), Toast.LENGTH_LONG).show()
+            if (!autoSave) {
+                Toast.makeText(this, getString(R.string.open_erp_first), Toast.LENGTH_LONG).show()
+            }
             return
         }
         if (extractorScript.isBlank()) {
@@ -282,13 +422,15 @@ class MainActivity : AppCompatActivity() {
         importAttendanceBtn.isEnabled = false
         erpWebView.evaluateJavascript(extractorScript) { rawResult ->
             importAttendanceBtn.isEnabled = true
-            handleExtractedResult(rawResult)
+            handleExtractedResult(rawResult, autoSave)
         }
     }
 
-    private fun handleExtractedResult(rawResult: String?) {
+    private fun handleExtractedResult(rawResult: String?, autoSave: Boolean) {
         if (rawResult.isNullOrBlank() || rawResult == "null") {
-            Toast.makeText(this, getString(R.string.extract_failed), Toast.LENGTH_LONG).show()
+            if (!autoSave) {
+                Toast.makeText(this, getString(R.string.extract_failed), Toast.LENGTH_LONG).show()
+            }
             return
         }
 
@@ -298,6 +440,16 @@ class MainActivity : AppCompatActivity() {
             val json = JSONObject(unwrapped)
 
             if (!json.optBoolean("ok", false)) {
+                if (autoSave) {
+                    // XHR table may still be rendering — keep polling briefly
+                    autoPollAttempts += 1
+                    if (autoPollAttempts <= MAX_AUTO_POLL_ATTEMPTS) {
+                        scheduleAutoSyncCheck(delayMs = 700L)
+                    } else {
+                        autoSyncBanner.visibility = View.GONE
+                    }
+                    return
+                }
                 val msg = json.optString("error", getString(R.string.extract_failed))
                 Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
                 return
@@ -315,10 +467,20 @@ class MainActivity : AppCompatActivity() {
                 payloadBytes,
                 Base64.URL_SAFE or Base64.NO_PADDING or Base64.NO_WRAP
             )
+
+            if (autoSave) {
+                autoSyncDoneForSession = true
+                cancelAutoSync(hideBanner = true)
+                Toast.makeText(this, getString(R.string.auto_sync_done), Toast.LENGTH_SHORT).show()
+            }
+
+            val fragmentPrefix = if (autoSave) "autosync" else "import"
             switchTab(AppTab.ATTENDANCE)
-            localWebView.loadUrl("$LOCAL_ATTENDANCE_URL#import=$encoded")
+            localWebView.loadUrl("$LOCAL_ATTENDANCE_URL#$fragmentPrefix=$encoded")
         } catch (_: Exception) {
-            Toast.makeText(this, getString(R.string.extract_failed), Toast.LENGTH_LONG).show()
+            if (!autoSave) {
+                Toast.makeText(this, getString(R.string.extract_failed), Toast.LENGTH_LONG).show()
+            }
         }
     }
 
@@ -334,7 +496,10 @@ class MainActivity : AppCompatActivity() {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 when {
-                    activeTab == AppTab.ERP && erpWebView.canGoBack() -> erpWebView.goBack()
+                    activeTab == AppTab.ERP && erpWebView.canGoBack() -> {
+                        cancelAutoSync(hideBanner = true)
+                        erpWebView.goBack()
+                    }
                     activeTab != AppTab.ERP && localWebView.canGoBack() -> localWebView.goBack()
                     else -> {
                         isEnabled = false
@@ -346,6 +511,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        cancelAutoSync(hideBanner = false)
         localWebView.destroy()
         erpWebView.destroy()
         super.onDestroy()
@@ -357,6 +523,9 @@ class MainActivity : AppCompatActivity() {
         private const val LOCAL_ATTENDANCE_URL = "https://$ASSET_HOST/assets/web/attendance.html"
         private const val ERP_HOME_URL = "https://erp.abes.ac.in"
         private const val MAX_IMPORT_BYTES = 80_000
+        private const val MAX_AUTO_NAV_ATTEMPTS = 4
+        private const val MAX_AUTO_POLL_ATTEMPTS = 20
+        private const val MAX_AUTO_UNKNOWN_ATTEMPTS = 6
 
         private val ERP_PORTAL_HOSTS = setOf(
             "erp.abes.ac.in",

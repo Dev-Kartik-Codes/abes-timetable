@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildWebViewExtractorScript, extractAttendanceFromDocument } from '../lib/erp-dom-extractor.js';
+import {
+    buildPostLoginNavScript,
+    buildWebViewExtractorScript,
+    detectErpPageAndNavigate,
+    extractAttendanceFromDocument
+} from '../lib/erp-dom-extractor.js';
 
 function makeMockDocument({ selectedSem = 'Sem III', groupText = 'Group/Section:- DEMO-SEC-01', percentText = 'Attendance % : 85', modalHeader = '', subjectRows = [], detailRows = [] }) {
     const makeCell = (text) => ({ textContent: text });
@@ -105,4 +110,103 @@ test('buildWebViewExtractorScript compiles cleanly and never references credenti
     assert.ok(!/fetch\(|XMLHttpRequest/i.test(script));
     assert.ok(!/\.click\(|\.submit\(/i.test(script));
     assert.ok(!/querySelectorAll\(['"]input/i.test(script));
+});
+
+test('detectErpPageAndNavigate stays idle on login, OTP, and reCAPTCHA screens', () => {
+    const loginDoc = {
+        location: { pathname: '/Login.aspx' },
+        querySelector: (sel) => (sel.includes('password') ? {} : null),
+        querySelectorAll: () => []
+    };
+    assert.deepEqual(detectErpPageAndNavigate(loginDoc), { state: 'login' });
+
+    const recaptchaDoc = {
+        location: { pathname: '/' },
+        querySelector: (sel) => (sel.includes('recaptcha') ? {} : null),
+        querySelectorAll: () => []
+    };
+    assert.deepEqual(detectErpPageAndNavigate(recaptchaDoc), { state: 'login' });
+});
+
+test('detectErpPageAndNavigate expands My Attendance then navigates to View Attendance', () => {
+    let clickedMenu = false;
+    const dashboardDoc = {
+        location: { pathname: '/Dashboard.aspx' },
+        querySelector: () => null,
+        querySelectorAll(sel) {
+            if (sel === 'table') return [];
+            if (sel.includes('a, button')) {
+                return [{ tagName: 'A', textContent: 'My Attendance', children: [], click: () => { clickedMenu = true; } }];
+            }
+            return [];
+        }
+    };
+    assert.deepEqual(detectErpPageAndNavigate(dashboardDoc), { state: 'navigated', action: 'clicked-my-attendance' });
+    assert.equal(clickedMenu, true);
+
+    let assignedUrl = '';
+    const expandedDoc = {
+        location: { pathname: '/Dashboard.aspx', assign: (u) => { assignedUrl = u; } },
+        querySelector: () => null,
+        querySelectorAll(sel) {
+            if (sel === 'table') return [];
+            if (sel.includes('a, button')) {
+                return [{
+                    tagName: 'A',
+                    textContent: 'View Attendance',
+                    href: 'https://erp.abes.ac.in/Student/Attendance.aspx',
+                    getAttribute: () => '/Student/Attendance.aspx',
+                    children: [],
+                    click: () => {}
+                }];
+            }
+            return [];
+        }
+    };
+    assert.deepEqual(detectErpPageAndNavigate(expandedDoc), { state: 'navigated', action: 'clicked-view-attendance' });
+    assert.equal(assignedUrl, 'https://erp.abes.ac.in/Student/Attendance.aspx');
+});
+
+test('detectErpPageAndNavigate waits for XHR then reports ready once rows load', () => {
+    const waitingDoc = {
+        location: { pathname: '/Student/Attendance.aspx' },
+        querySelector: () => null,
+        querySelectorAll(sel) {
+            if (sel === 'table') {
+                return [{
+                    querySelectorAll: () => [{
+                        querySelectorAll: () => ['Subject Code', 'Subject Name', 'Total Lecture'].map(t => ({ textContent: t }))
+                    }]
+                }];
+            }
+            return [];
+        }
+    };
+    assert.deepEqual(detectErpPageAndNavigate(waitingDoc), { state: 'waiting' });
+
+    const readyDoc = {
+        location: { pathname: '/Student/Attendance.aspx' },
+        querySelector: () => null,
+        querySelectorAll(sel) {
+            if (sel === 'table') {
+                return [{
+                    querySelectorAll: () => [
+                        { querySelectorAll: () => ['Subject Code', 'Subject Name', 'Total', 'Present', 'Absent'].map(t => ({ textContent: t })) },
+                        { querySelectorAll: () => ['25CS301', 'OOPS Demo', '40', '34', '6'].map(t => ({ textContent: t })) }
+                    ]
+                }];
+            }
+            return [];
+        }
+    };
+    assert.deepEqual(detectErpPageAndNavigate(readyDoc), { state: 'ready', subjectCount: 1 });
+});
+
+test('buildPostLoginNavScript compiles cleanly and never reads input values, cookies, or sends network requests', () => {
+    const script = buildPostLoginNavScript();
+    new Function(script);
+    assert.ok(!/document\.cookie/i.test(script));
+    assert.ok(!/\.value\b/i.test(script));
+    assert.ok(!/localStorage|sessionStorage/i.test(script));
+    assert.ok(!/fetch\(|XMLHttpRequest/i.test(script));
 });

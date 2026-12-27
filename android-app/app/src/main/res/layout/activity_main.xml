@@ -85,6 +85,41 @@
             android:visibility="gone" />
     </FrameLayout>
 
+    <!-- Auto-sync status bar shown while automatically navigating & waiting for XHR table -->
+    <LinearLayout
+        android:id="@+id/auto_sync_banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/accent_soft_bg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/auto_sync_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/auto_sync_opening"
+            android:textColor="@color/text_primary"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_cancel_auto_sync"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:minWidth="0dp"
+            android:paddingHorizontal="10dp"
+            android:text="@string/btn_browse_erp"
+            android:textAllCaps="false"
+            android:textColor="@color/accent_blue"
+            android:textSize="12sp" />
+    </LinearLayout>
+
     <!-- User-triggered capture button shown only while viewing official ERP -->
     <LinearLayout
         android:id="@+id/erp_bottom_bar"

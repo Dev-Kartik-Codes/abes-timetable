@@ -1239,7 +1239,7 @@ function exportBackupJson() {
 
 function handleUrlHashImport() {
     const hash = window.location.hash;
-    if (!hash || !hash.startsWith('#import=')) return;
+    if (!hash || (!hash.startsWith('#import=') && !hash.startsWith('#autosync='))) return;
 
     // Immediately scrub the hash so personal attendance data doesn't linger in the URL bar/history
     const cleanUrl = `${window.location.pathname}${window.location.search}`;
@@ -1250,6 +1250,15 @@ function handleUrlHashImport() {
         resetSyncDialog();
         showSyncFeedback('Could not read the attendance link payload. Try copying the table manually.', 'error');
         if (!els.syncDialog.open) els.syncDialog.showModal();
+        return;
+    }
+
+    // Direct post-login sync from the Android companion app saves straight to localStorage
+    // and lands right on the updated dashboard with zero extra confirmation clicks.
+    if (parsed.autoSave && parsed.kind === 'summary') {
+        mergeParsedSemester(parsed);
+        if (els.syncDialog.open) els.syncDialog.close();
+        announce(`Synced ${parsed.subjects.length} subjects for ${parsed.semester} from ERP.`);
         return;
     }
 

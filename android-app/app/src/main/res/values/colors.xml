@@ -5,5 +5,6 @@
     <color name="text_primary">#FFF3F5F8</color>
     <color name="text_secondary">#FFA6B0C0</color>
     <color name="accent_blue">#FF3B82F6</color>
+    <color name="accent_soft_bg">#FF1A253A</color>
     <color name="white">#FFFFFFFF</color>
 </resources>

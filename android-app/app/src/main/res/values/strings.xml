@@ -5,8 +5,13 @@
     <string name="tab_attendance">Attendance</string>
     <string name="tab_erp">ERP Sync</string>
     <string name="erp_toolbar_title">Official ABES ERP · Log in directly</string>
-    <string name="erp_capture_hint">Sign in, complete OTP, and open My Attendance → View Attendance, then tap below.</string>
-    <string name="btn_import_attendance">Import Visible Attendance</string>
+    <string name="erp_capture_hint">Sign in once — attendance syncs automatically. Open any [+] log and tap below to import it too.</string>
+    <string name="btn_import_attendance">Import Visible Attendance / [+] Log</string>
+    <string name="auto_sync_opening">Opening View Attendance automatically…</string>
+    <string name="auto_sync_waiting">Waiting for ERP attendance table…</string>
+    <string name="auto_sync_done">Attendance synced from ERP!</string>
+    <string name="auto_sync_timeout">Auto-sync paused. Open My Attendance → View Attendance and tap Import below.</string>
+    <string name="btn_browse_erp">Cancel</string>
     <string name="cd_erp_back">Go back</string>
     <string name="cd_erp_reload">Reload ERP page</string>
     <string name="cd_erp_clear">Clear ERP session</string>
