@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0f1115">
+    <meta name="description" content="Fast mobile-first attendance tracker and day-by-day log viewer for ABES Engineering College students. Stored privately on your device.">
+    <title>Attendance | ABES Timetable</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+    <link rel="apple-touch-icon" href="icons/icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="attendance.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to attendance</a>
+
+    <div class="container">
+        <header class="site-header">
+            <div class="header-top">
+                <div class="header-titles">
+                    <h1 id="page-title">ABES Attendance</h1>
+                    <p id="page-subtitle" class="subtitle">Fast mobile view · stored privately on this device</p>
+                </div>
+                <button type="button" id="open-sync-btn" class="ghost-btn">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    <span>Import / Sync</span>
+                </button>
+            </div>
+
+            <nav class="page-nav" aria-label="Primary">
+                <a href="index.html" class="page-nav-link">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    <span>Timetable</span>
+                </a>
+                <a href="attendance.html" class="page-nav-link" aria-current="page">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 11l3 3L22 4"/>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                    </svg>
+                    <span>Attendance</span>
+                </a>
+            </nav>
+
+            <div id="sync-meta-strip" class="meta-strip" hidden>
+                <span id="meta-synced" class="meta-chip" hidden></span>
+                <span id="meta-section-group" class="meta-chip" hidden></span>
+            </div>
+        </header>
+
+        <div id="sample-banner" class="override-banner" hidden>
+            <span id="sample-banner-text">Demo session (anonymized sample data) — official ERP API is not connected yet.</span>
+            <div class="banner-actions">
+                <button type="button" id="sample-signout-btn" class="text-btn">Sign out</button>
+                <button type="button" id="sample-import-btn" class="text-btn">Import real data</button>
+            </div>
+        </div>
+
+        <div id="live-status" class="visually-hidden" aria-live="polite"></div>
+
+        <main id="main-content" tabindex="-1">
+            <!-- Sign-in / Onboarding view shown before a session or imported table is active -->
+            <div id="empty-onboarding" class="auth-stack">
+                <section class="auth-card" aria-labelledby="auth-title">
+                    <div class="auth-head">
+                        <span id="api-mode-badge" class="mode-badge is-demo">Demo preview · API pending</span>
+                        <h2 id="auth-title">Sign in for Attendance</h2>
+                        <p class="auth-subtitle">
+                            Enter your admission number &amp; password to get an OTP and view your attendance directly—no hunting through the full ERP menu.
+                        </p>
+                    </div>
+
+                    <div id="demo-safety-note" class="demo-warning-box" role="note">
+                        <strong>Demo mode:</strong> Official ERP API is not connected yet. Use any test values (do <strong>not</strong> enter your real ERP password)—a simulated OTP will be shown on screen so you can preview the full login flow.
+                    </div>
+
+                    <!-- Step 1: Admission Number + Password -->
+                    <form id="otp-request-form" class="auth-form" novalidate>
+                        <div class="field-group">
+                            <label for="login-admission">Admission number</label>
+                            <input
+                                type="text"
+                                id="login-admission"
+                                name="admissionNo"
+                                class="text-input"
+                                autocomplete="username"
+                                autocapitalize="characters"
+                                spellcheck="false"
+                                placeholder="e.g. 2025DEMO001"
+                                required
+                            >
+                        </div>
+
+                        <div class="field-group">
+                            <label for="login-password">Password</label>
+                            <div class="password-wrap">
+                                <input
+                                    type="password"
+                                    id="login-password"
+                                    name="password"
+                                    class="text-input"
+                                    autocomplete="current-password"
+                                    placeholder="Any test password (demo)"
+                                    required
+                                >
+                                <button
+                                    type="button"
+                                    id="toggle-password-btn"
+                                    class="password-toggle-btn"
+                                    aria-label="Show password"
+                                    aria-pressed="false"
+                                >Show</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="get-otp-btn" class="primary-btn auth-submit-btn">Get OTP</button>
+                    </form>
+
+                    <!-- Step 2: OTP Verification -->
+                    <form id="otp-verify-form" class="auth-form" hidden novalidate>
+                        <div class="otp-sent-box">
+                            <p id="otp-sent-text" class="otp-sent-text"></p>
+                            <p id="demo-otp-callout" class="demo-otp-callout" hidden></p>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="login-otp">Enter OTP</label>
+                            <input
+                                type="text"
+                                id="login-otp"
+                                name="otp"
+                                class="text-input otp-input"
+                                inputmode="numeric"
+                                autocomplete="one-time-code"
+                                maxlength="6"
+                                placeholder="6-digit OTP"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" id="verify-otp-btn" class="primary-btn auth-submit-btn">Verify &amp; View Attendance</button>
+
+                        <div class="otp-secondary-row">
+                            <button type="button" id="resend-otp-btn" class="ghost-btn compact-btn">Resend OTP</button>
+                            <button type="button" id="change-login-btn" class="ghost-btn compact-btn">Change details</button>
+                        </div>
+                    </form>
+
+                    <div id="auth-feedback" class="import-feedback" role="status" aria-live="polite" hidden></div>
+
+                    <details id="api-config-panel" class="api-config-panel">
+                        <summary>Connect official ERP API (Tech team)</summary>
+                        <div class="api-config-body">
+                            <p class="field-hint">
+                                When the college ERP team deploys the read-only JSON endpoints (<code>/request-otp</code>, <code>/verify-otp</code>, <code>/attendance</code>, <code>/attendance/:code/logs</code> — see <code>docs/ERP_API_CONTRACT.md</code>), enter the HTTPS base URL below to switch from Demo mode to live sign-in.
+                            </p>
+                            <div class="field-group">
+                                <label for="api-base-url-input">Official API base URL</label>
+                                <input
+                                    type="url"
+                                    id="api-base-url-input"
+                                    class="text-input"
+                                    placeholder="https://attendance-api.abes.ac.in/v1"
+                                >
+                            </div>
+                            <div class="api-config-actions">
+                                <button type="button" id="save-api-url-btn" class="secondary-btn compact-btn">Connect API</button>
+                                <button type="button" id="reset-demo-mode-btn" class="ghost-btn compact-btn">Use Demo mode</button>
+                            </div>
+                            <div id="api-config-feedback" class="import-feedback" role="status" aria-live="polite" hidden></div>
+                        </div>
+                    </details>
+                </section>
+
+                <!-- Secondary card: view real attendance right now via local import -->
+                <section class="alt-import-card" aria-labelledby="alt-import-title">
+                    <div class="alt-import-text">
+                        <h3 id="alt-import-title">View your real attendance right now</h3>
+                        <p>Already signed in on the official ABES ERP? Paste or upload your attendance table once—saved strictly on your phone with no password needed.</p>
+                    </div>
+                    <div class="alt-import-actions">
+                        <button type="button" id="onboarding-import-btn" class="secondary-btn">Paste / Import Table</button>
+                        <a id="onboarding-portal-link" href="https://erp.abes.ac.in" target="_blank" rel="noopener noreferrer" class="ghost-btn link-btn">
+                            <span>Open ABES ERP</span>
+                            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                <polyline points="15 3 21 3 21 9"/>
+                                <line x1="10" y1="14" x2="21" y2="3"/>
+                            </svg>
+                        </a>
+                        <button type="button" id="load-sample-btn" class="text-btn">Skip login (sample)</button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Active Dashboard (shown once data is loaded or sample mode is active) -->
+            <div id="attendance-dashboard" hidden>
+                <section class="summary-hero" aria-label="Overall attendance summary">
+                    <div class="summary-ring-col">
+                        <div class="progress-ring-wrapper">
+                            <progress id="overall-ring" value="0" max="100" aria-label="Overall lecture attendance" class="progress-ring"></progress>
+                            <div class="progress-ring-content" aria-hidden="true">
+                                <span id="overall-percent-text" class="ring-value">0%</span>
+                                <span class="ring-label">Lectures</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="summary-stats-col">
+                        <div class="summary-top-line">
+                            <span id="overall-status-pill" class="att-status-pill">On track</span>
+                            <span id="overall-advice" class="summary-advice"></span>
+                        </div>
+
+                        <dl class="summary-metrics">
+                            <div class="metric-box">
+                                <dt>Present / Total</dt>
+                                <dd id="metric-fraction">0 / 0</dd>
+                            </div>
+                            <div class="metric-box">
+                                <dt>Absent</dt>
+                                <dd id="metric-absent">0</dd>
+                            </div>
+                            <div class="metric-box">
+                                <dt>Subject avg</dt>
+                                <dd id="metric-average">0%</dd>
+                            </div>
+                            <div class="metric-box" id="metric-portal-box" hidden>
+                                <dt>Portal %</dt>
+                                <dd id="metric-portal">0%</dd>
+                            </div>
+                        </dl>
+
+                        <p class="metric-explainer">
+                            <strong>Total %</strong> weights every lecture equally (<code>Present ÷ Total</code>). <strong>Subject avg</strong> averages each subject's %, matching the ERP's bottom <em>Attendance %</em> figure.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Controls bar -->
+                <section class="controls att-controls" aria-label="Attendance controls">
+                    <div class="control-row">
+                        <div class="field-group semester-field">
+                            <label for="semester-select">Semester</label>
+                            <select id="semester-select" name="semester"></select>
+                        </div>
+
+                        <div class="field-group target-field">
+                            <label for="target-select">Target %</label>
+                            <select id="target-select" name="target">
+                                <option value="65">65%</option>
+                                <option value="70">70%</option>
+                                <option value="75" selected>75%</option>
+                                <option value="80">80%</option>
+                                <option value="85">85%</option>
+                                <option value="90">90%</option>
+                            </select>
+                        </div>
+
+                        <div class="field-group sort-field">
+                            <label for="sort-select">Sort by</label>
+                            <select id="sort-select" name="sort">
+                                <option value="default">Portal order</option>
+                                <option value="lowest">Lowest % first</option>
+                                <option value="highest">Highest % first</option>
+                                <option value="absent">Most missed</option>
+                                <option value="name">Subject name</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="filter-toolbar">
+                        <div id="filter-pills" class="filter-pills" role="group" aria-label="Filter subjects">
+                            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All</button>
+                            <button type="button" class="filter-pill" data-filter="short" aria-pressed="false">Below target</button>
+                            <button type="button" class="filter-pill" data-filter="watch" aria-pressed="false">On edge</button>
+                            <button type="button" class="filter-pill" data-filter="safe" aria-pressed="false">Safe</button>
+                        </div>
+
+                        <div class="search-wrap">
+                            <label for="subject-search" class="visually-hidden">Search subjects</label>
+                            <input type="search" id="subject-search" class="text-input search-input" placeholder="Search subject or code…">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quick check-in powered by the user's selected timetable section -->
+                <section id="today-checkin-section" class="checkin-section" aria-labelledby="today-checkin-heading" hidden>
+                    <div class="schedule-heading-row">
+                        <div>
+                            <h2 id="today-checkin-heading">Today's quick check-in</h2>
+                            <p id="today-checkin-subtitle" class="checkin-subtitle"></p>
+                        </div>
+                        <a href="index.html" class="text-btn link-inline">Edit section</a>
+                    </div>
+                    <div id="today-checkin-list" class="checkin-list"></div>
+                </section>
+
+                <!-- Subject cards -->
+                <section aria-labelledby="subjects-heading">
+                    <div class="schedule-heading-row">
+                        <h2 id="subjects-heading">Subjects</h2>
+                        <span id="subject-count" class="count-label"></span>
+                    </div>
+                    <div id="subject-cards" class="subject-cards"></div>
+                </section>
+
+                <!-- Quick actions footer strip -->
+                <section class="att-utilities" aria-label="Data management">
+                    <button type="button" id="sign-out-btn" class="secondary-btn" hidden>Sign out</button>
+                    <a id="portal-util-link" href="https://erp.abes.ac.in" target="_blank" rel="noopener noreferrer" class="secondary-btn link-btn">
+                        <span>Open ABES ERP</span>
+                    </a>
+                    <button type="button" id="export-json-btn" class="secondary-btn">Backup JSON</button>
+                    <button type="button" id="reset-local-btn" class="ghost-btn danger-ghost-btn" hidden>Revert quick taps</button>
+                    <button type="button" id="clear-data-btn" class="ghost-btn danger-ghost-btn">Clear saved data</button>
+                </section>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; Kartik Rathore</p>
+            <p class="footer-note">Attendance stays strictly on your device in localStorage — never sent to any server.</p>
+        </footer>
+    </div>
+
+    <!-- Import / Sync Dialog -->
+    <dialog id="sync-dialog" class="modal-dialog modal-dialog-wide" closedby="any" aria-labelledby="sync-dialog-title">
+        <div class="modal-header">
+            <h1 id="sync-dialog-title" class="modal-title">Import / Sync Attendance</h1>
+            <form method="dialog">
+                <button type="submit" value="close" class="icon-close-btn" aria-label="Close dialog">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+
+        <p class="modal-description">
+            Log in on the official ABES ERP portal normally (your password &amp; OTP never touch this site), then import your attendance table below.
+        </p>
+
+        <div class="sync-portal-row">
+            <div class="field-group sync-url-field">
+                <label for="portal-url-input">ERP portal URL</label>
+                <input type="url" id="portal-url-input" class="text-input" value="https://erp.abes.ac.in" placeholder="https://erp.abes.ac.in">
+            </div>
+            <a id="dialog-portal-link" href="https://erp.abes.ac.in" target="_blank" rel="noopener noreferrer" class="secondary-btn link-btn">
+                <span>Open Portal</span>
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+            </a>
+        </div>
+
+        <div class="sync-tabs" role="group" aria-label="Import method">
+            <button type="button" class="segmented-btn" data-sync-tab="paste" aria-pressed="true">Paste Table</button>
+            <button type="button" class="segmented-btn" data-sync-tab="file" aria-pressed="false">Upload File</button>
+            <button type="button" class="segmented-btn" data-sync-tab="bookmarklet" aria-pressed="false">Bookmarklet</button>
+        </div>
+
+        <!-- Tab 1: Paste -->
+        <div id="sync-panel-paste" class="sync-panel">
+            <div class="field-group">
+                <label for="paste-input">Paste from ERP (table, HTML, CSV, or day-by-day [+] log)</label>
+                <p id="paste-hint" class="field-hint">
+                    On <strong>My Attendance → View Attendance</strong>, select &amp; copy the table (including <em>Group/Section</em> and <em>Attendance %</em> if you like) and paste below. Existing day-by-day logs are kept automatically when re-syncing.
+                </p>
+                <textarea id="paste-input" class="text-input paste-area" rows="6" aria-describedby="paste-hint" placeholder="25CS301&#9;OOPS with C++&#9;55&#9;43&#9;12&#9;78.18&#10;25CS302&#9;Operating System&#9;52&#9;40&#9;12&#9;76.92" autofocus></textarea>
+            </div>
+            <div class="modal-actions">
+                <button type="button" id="parse-paste-btn" class="primary-btn">Preview import</button>
+                <button type="button" id="clear-paste-btn" class="ghost-btn">Clear</button>
+            </div>
+        </div>
+
+        <!-- Tab 2: File upload -->
+        <div id="sync-panel-file" class="sync-panel" hidden>
+            <label for="att-file-input" class="dropzone" id="att-dropzone">
+                <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <path d="M12 18v-6"/>
+                    <polyline points="9 15 12 12 15 15"/>
+                </svg>
+                <span class="dropzone-title">Choose or drop a saved file</span>
+                <span class="dropzone-hint">Supports saved ERP <code>.html</code>, <code>.csv</code>, <code>.txt</code>, or JSON backups</span>
+                <input type="file" id="att-file-input" accept=".html,.htm,.csv,.txt,.json,text/html,text/csv,application/json,text/plain" class="visually-hidden">
+            </label>
+        </div>
+
+        <!-- Tab 3: Bookmarklet -->
+        <div id="sync-panel-bookmarklet" class="sync-panel" hidden>
+            <p class="field-hint bookmarklet-copy">
+                On browsers that support bookmarklets (Chrome/Edge/Firefox desktop, or Firefox/Kiwi on Android), save the link below as a bookmark. After logging into ABES ERP and opening <strong>My Attendance → View Attendance</strong>, tap the bookmark to send the visible table straight to this page via a private URL hash (never sent to any server). Open a subject's <code>[+]</code> popup first to include its day-by-day history too.
+            </p>
+            <div class="bookmarklet-box">
+                <a id="bookmarklet-link" href="#" class="primary-btn link-btn">Send ABES Attendance</a>
+                <button type="button" id="copy-bookmarklet-btn" class="secondary-btn">Copy code</button>
+            </div>
+            <p class="field-hint">Tip: drag the blue button onto your bookmarks bar, or tap <strong>Copy code</strong> and paste it as a bookmark URL on mobile.</p>
+        </div>
+
+        <div id="sync-feedback" class="import-feedback" role="status" aria-live="polite" hidden></div>
+
+        <div id="sync-preview" class="import-preview" hidden>
+            <p id="sync-preview-title" class="preview-title"></p>
+            <p id="sync-preview-meta" class="preview-meta"></p>
+            <ul id="sync-preview-warnings" class="warning-list" hidden></ul>
+
+            <div id="sync-target-subject-wrap" class="field-group sync-target-wrap" hidden>
+                <label for="sync-target-subject">Attach day-by-day log to subject</label>
+                <select id="sync-target-subject"></select>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" id="confirm-import-btn" class="primary-btn">Save to this device</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Day-by-Day Subject History Dialog (mirrors portal [+] popup) -->
+    <dialog id="history-dialog" class="modal-dialog modal-dialog-wide" closedby="any" aria-labelledby="history-dialog-title">
+        <div class="modal-header">
+            <div class="history-title-wrap">
+                <h1 id="history-dialog-title" class="modal-title">Subject Log</h1>
+                <p id="history-dialog-subtitle" class="modal-subtitle"></p>
+            </div>
+            <form method="dialog">
+                <button type="submit" value="close" class="icon-close-btn" aria-label="Close subject log">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+
+        <div id="history-stats-bar" class="history-stats-bar"></div>
+
+        <div class="history-toolbar">
+            <div id="history-filter-pills" class="filter-pills" role="group" aria-label="Filter attendance log">
+                <button type="button" class="filter-pill" data-hfilter="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-pill" data-hfilter="P" aria-pressed="false">Present</button>
+                <button type="button" class="filter-pill" data-hfilter="A" aria-pressed="false">Absent</button>
+            </div>
+            <button type="button" id="toggle-log-import-btn" class="secondary-btn compact-btn">+ Import [+] log</button>
+        </div>
+
+        <div id="history-import-drawer" class="history-import-drawer" hidden>
+            <div class="field-group">
+                <label for="history-paste-input">Paste rows from the portal's [+] popup</label>
+                <p class="field-hint">Example: <code>06 Oct 2026  1  P</code> or copy the entire table inside <em>View Attendance :</em>.</p>
+                <textarea id="history-paste-input" class="text-input paste-area" rows="4" placeholder="06 Oct 2026&#9;1&#9;P&#10;07 Oct 2026&#9;1&#9;A"></textarea>
+            </div>
+            <div class="modal-actions">
+                <button type="button" id="save-history-log-btn" class="primary-btn">Save day-by-day log</button>
+                <button type="button" id="cancel-history-log-btn" class="ghost-btn">Cancel</button>
+            </div>
+            <div id="history-import-feedback" class="import-feedback" role="status" aria-live="polite" hidden></div>
+        </div>
+
+        <div id="history-table-wrap" class="history-table-wrap"></div>
+    </dialog>
+
+    <!-- Clear Confirmation Dialog -->
+    <dialog id="clear-dialog" class="modal-dialog" closedby="any" aria-labelledby="clear-dialog-title">
+        <div class="modal-header">
+            <h1 id="clear-dialog-title" class="modal-title">Clear saved attendance?</h1>
+        </div>
+        <p class="modal-description">
+            This removes all imported attendance tables and day-by-day logs saved in this browser. Your timetable settings will stay untouched.
+        </p>
+        <form method="dialog" class="confirm-actions">
+            <button type="submit" value="cancel" class="secondary-btn" autofocus>Keep data</button>
+            <button type="submit" value="confirm" class="danger-btn">Clear everything</button>
+        </form>
+    </dialog>
+
+    <script type="module" src="attendance.js"></script>
+    <script>
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>
